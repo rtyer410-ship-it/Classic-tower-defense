@@ -2,6 +2,247 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tower Defense</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#14171d;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;overflow:hidden}
+#app{width:100%;max-width:720px;height:100vh;max-height:820px;position:relative;background:#1e242b;display:flex;flex-direction:column}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;background:radial-gradient(circle,#2a3441 0%,#161b22 100%);z-index:20}
+.hidden{display:none!important}
+h1{font-size:36px;margin-bottom:8px;text-align:center}
+.sub{color:#94a3b8;margin-bottom:32px;font-size:15px}
+.btn{width:240px;padding:15px 20px;margin:8px 0;border:none;border-radius:14px;font-size:18px;font-weight:700;cursor:pointer;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35);outline:none;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.b-play{background:linear-gradient(180deg,#22c55e,#16a34a)}
+.b-shop{background:linear-gradient(180deg,#f59e0b,#d97706)}
+.b-easy{background:linear-gradient(180deg,#10b981,#059669)}
+.b-med{background:linear-gradient(180deg,#3b82f6,#2563eb)}
+.b-hard{background:#475569;opacity:.65;cursor:not-allowed}
+.b-back{background:#334155;width:180px;font-size:15px;padding:11px;margin-top:20px}
+.s-head{width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.c-badge{background:#0f172a;border:2px solid #f59e0b;padding:7px 14px;border-radius:20px;font-weight:700;color:#fbbf24;font-size:15px}
+.s-list{width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px}
+.s-card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.s-card h3{font-size:16px;margin-bottom:4px}
+.s-card p{font-size:12px;color:#94a3b8;line-height:1.35}
+.b-buy{width:auto;min-width:105px;padding:10px 12px;font-size:14px;margin:0;background:linear-gradient(180deg,#f59e0b,#d97706)}
+.b-buy.owned{background:#16a34a;cursor:default}
+#game-screen{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:#223026}
+#c-wrap{position:relative;flex:1;width:100%;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:manipulation;outline:none}
+.hud-g{position:absolute;top:10px;left:10px;background:rgba(15,23,42,.88);border:1.5px solid #eab308;border-radius:10px;padding:5px 10px;font-size:13px;font-weight:700;color:#facc15;z-index:5;pointer-events:none}
+.hud-w{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.88);border:1.5px solid #38bdf8;border-radius:10px;padding:5px 12px;font-size:13px;font-weight:700;color:#e0f2fe;z-index:5;pointer-events:none;white-space:nowrap}
+.hud-c{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:6}
+.i-btn{width:34px;height:34px;border-radius:10px;border:1px solid #475569;background:rgba(15,23,42,.88);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;outline:none}
+#pop{position:absolute;background:rgba(15,23,42,.95);border:1.5px solid #475569;border-radius:12px;padding:8px 10px;z-index:10;min-width:155px;max-width:195px;box-shadow:0 8px 24px rgba(0,0,0,.6);font-size:12px}
+#pop h4{font-size:12px;margin-bottom:5px;border-bottom:1px solid #334155;padding-bottom:3px}
+.p-st{color:#cbd5e1;font-size:11px;line-height:1.45;margin-bottom:6px}
+.p-btn{width:100%;padding:6px 8px;margin-top:4px;border:none;border-radius:8px;font-size:11px;font-weight:700;color:#fff;cursor:pointer;text-align:left;outline:none}
+.p-b{background:#16a34a}.p-b:disabled,.p-u:disabled{background:#334155;color:#64748b;cursor:not-allowed}
+.p-u{background:#2563eb}.p-s{background:#dc2626;margin-top:5px}
+.b-bar{background:#141920;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2a3340;font-size:12px}
+.b-mm{background:#334155;border:none;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;outline:none}
+#end-m{position:absolute;inset:0;background:rgba(10,14,20,.86);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:15;padding:20px;text-align:center}
+#end-m h2{font-size:28px;margin-bottom:10px}
+#end-m p{color:#cbd5e1;margin-bottom:20px;font-size:15px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="menu-screen" class="screen">
+    <h1>TOWER DEFENSE</h1>
+    <p class="sub">Защити свой замок от волн врагов</p>
+    <button type="button" class="btn b-play" id="btn-play">Играть</button>
+    <button type="button" class="btn b-shop" id="btn-shop">Магазин</button>
+  </div>
+  <div id="diff-screen" class="screen hidden">
+    <h1>Сложность</h1>
+    <p class="sub">Выберите режим игры</p>
+    <button type="button" class="btn b-easy" id="btn-easy">Лёгкий (15 волн)</button>
+    <button type="button" class="btn b-med" id="btn-med">Средний (20 волн)</button>
+    <button type="button" class="btn b-hard" disabled>Сложный (Скоро)</button>
+    <button type="button" class="btn b-back" id="btn-d-back">← Назад</button>
+  </div>
+  <div id="shop-screen" class="screen hidden">
+    <div class="s-head"><h2>Магазин</h2><div class="c-badge">🪙 Монеты: <span id="s-coins">0</span></div></div>
+    <div class="s-list">
+      <div class="s-card">
+        <div><h3>⚔️ Деревянный меч</h3><p>Ближний бой на поворотах.<br>20 HP · Урон 10 · Скор. 5с · Отталкивание<br>Цена в раунде: 200 золота</p></div>
+        <button type="button" id="buy-sword" class="btn b-buy">200 монет</button>
+      </div>
+      <div class="s-card">
+        <div><h3>💣 Деревянная мортира</h3><p>Урон по площади (сплеш).<br>Урон 10 · Скор. 5с · Радиус 14<br>Цена в раунде: 350 золота</p></div>
+        <button type="button" id="buy-mortar" class="btn b-buy">550 монет</button>
+      </div>
+    </div>
+    <button type="button" class="btn b-back" id="btn-s-back">← В меню</button>
+  </div>
+  <div id="game-screen" class="hidden">
+    <div id="c-wrap">
+      <div class="hud-g">💰 Золото: <span id="h-gold">300</span></div>
+      <div class="hud-w" id="h-wave">Волна 1 / 15</div>
+      <div class="hud-c">
+        <button type="button" class="i-btn" id="btn-snd">🔊</button>
+        <button type="button" class="i-btn" id="btn-pse">⏸</button>
+      </div>
+      <canvas id="cv"></canvas>
+      <div id="pop" class="hidden"></div>
+      <div id="end-m" class="hidden">
+        <h2 id="e-tit">Победа!</h2>
+        <p id="e-dsc"></p>
+        <button type="button" class="btn b-play" id="btn-e-menu">В главное меню</button>
+      </div>
+    </div>
+    <div class="b-bar">
+      <span id="m-lbl" style="color:#94a3b8">Режим: Лёгкий</span>
+      <button type="button" class="b-mm" id="btn-g-menu">← В меню</button>
+    </div>
+  </div>
+</div>
+<script>
+let save={coins:0,u:{sword:false,mortar:false}};
+try{const r=localStorage.getItem('td_s1');if(r){const p=JSON.parse(r);if(p&&typeof p.coins==='number')save=p}}catch(e){}
+function putSave(){try{localStorage.setItem('td_s1',JSON.stringify(save))}catch(e){}}
+let actx=null,snd=true;
+function initA(){try{if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)actx=new A()}if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
+function sfx(t){
+  if(!snd)return;
+  try{
+    initA();if(!actx)return;
+    const n=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+    o.connect(g);g.connect(actx.destination);
+    if(t==='bow'){o.type='triangle';o.frequency.setValueAtTime(180,n);o.frequency.exponentialRampToValueAtTime(520,n+.08);o.frequency.exponentialRampToValueAtTime(140,n+.16);g.gain.setValueAtTime(.14,n);g.gain.exponentialRampToValueAtTime(.001,n+.17);o.start(n);o.stop(n+.17)}
+    else if(t==='hit'){o.type='sine';o.frequency.setValueAtTime(300,n);o.frequency.exponentialRampToValueAtTime(90,n+.09);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+.09);o.start(n);o.stop(n+.09)}
+    else if(t==='sword'){o.type='sawtooth';o.frequency.setValueAtTime(420,n);o.frequency.exponentialRampToValueAtTime(110,n+.15);g.gain.setValueAtTime(.13,n);g.gain.exponentialRampToValueAtTime(.001,n+.15);o.start(n);o.stop(n+.15)}
+    else if(t==='mfire'){o.type='square';o.frequency.setValueAtTime(110,n);o.frequency.exponentialRampToValueAtTime(190,n+.07);o.frequency.exponentialRampToValueAtTime(55,n+.24);g.gain.setValueAtTime(.16,n);g.gain.exponentialRampToValueAtTime(.001,n+.25);o.start(n);o.stop(n+.25)}
+    else if(t==='boom'){o.type='sawtooth';o.frequency.setValueAtTime(95,n);o.frequency.exponentialRampToValueAtTime(28,n+.32);g.gain.setValueAtTime(.22,n);g.gain.exponentialRampToValueAtTime(.001,n+.33);o.start(n);o.stop(n+.33)}
+  }catch(e){}
+}
+function scr(id){['menu-screen','diff-screen','shop-screen','game-screen'].forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id))}
+function updShop(){
+  document.getElementById('s-coins').textContent=save.coins;
+  const bs=document.getElementById('buy-sword'),bm=document.getElementById('buy-mortar');
+  bs.textContent=save.u.sword?'Куплено':'200 монет';bs.classList.toggle('owned',save.u.sword);
+  bm.textContent=save.u.mortar?'Куплено':'550 монет';bm.classList.toggle('owned',save.u.mortar);
+}
+function buy(k,c){if(save.u[k])return;if(save.coins>=c){save.coins-=c;save.u[k]=true;putSave();updShop()}else alert('Недостаточно монет!')}
+const ETYPES={1:{hp:10,sp:7,dm:5,c:1,col:'#22c55e',r:16,l:'1'},2:{hp:15,sp:5,dm:10,c:2,col:'#eab308',r:18,l:'2'},3:{hp:20,sp:5,dm:15,c:3,col:'#f97316',r:20,l:'3'},4:{hp:10,sp:13,dm:5,c:4,col:'#38bdf8',r:15,l:'4'},5:{hp:35,sp:5,dm:25,c:5,col:'#a855f7',r:22,l:'5'},6:{hp:50,sp:3,dm:35,c:6,col:'#ef4444',r:24,l:'6'},b1:{hp:70,sp:3,dm:30,c:15,col:'#991b1b',r:30,l:'БОСС'},b2:{hp:150,sp:7,dm:60,c:25,col:'#7f1d1d',r:34,l:'БОСС'}};
+function ex(g){const a=[];g.forEach(([t,n])=>{for(let i=0;i<n;i++)a.push(t)});return a}
+const WE=[ex([[1,10]]),ex([[1,15]]),ex([[1,10],[2,2]]),ex([[1,12],[2,4]]),ex([[1,8],[2,6]]),ex([[1,2],[2,2],[3,2]]),ex([[2,3],[3,2]]),ex([[2,4],[3,3]]),ex([[2,6],[3,4]]),ex([[2,3],[3,3],[4,1]]),ex([[4,5],[3,3]]),ex([[4,6],[3,4]]),ex([[1,25]]),ex([[1,10],[4,5],[3,5]]),ex([['b1',1]])];
+const WM=[ex([[1,6],[2,2]]),ex([[1,4],[2,4]]),ex([[2,5],[3,1]]),ex([[2,6],[3,2]]),ex([[2,10]]),ex([[3,5],[4,4]]),ex([[5,3]]),ex([[5,5]]),ex([[4,12]]),ex([[5,6],[3,3]]),ex([[5,6]]),ex([[5,8]]),ex([[5,10]]),ex([[5,13]]),ex([[6,5]]),ex([[6,7]]),ex([[6,8]]),ex([[6,10]]),ex([[6,15]]),ex([['b2',1]])];
+const PATH=[{x:90,y:230},{x:200,y:230},{x:200,y:740},{x:375,y:740},{x:375,y:210},{x:560,y:210},{x:560,y:740},{x:745,y:740},{x:745,y:370},{x:910,y:370}];
+const SLOTS=[{id:0,t:'r',x:115,y:460},{id:1,t:'r',x:288,y:280},{id:2,t:'r',x:288,y:630},{id:3,t:'r',x:468,y:310},{id:4,t:'r',x:652,y:310},{id:5,t:'r',x:652,y:630},{id:6,t:'r',x:830,y:495},{id:7,t:'m',x:200,y:740},{id:8,t:'m',x:375,y:210},{id:9,t:'m',x:560,y:740}];
+const RU=22,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),pop=document.getElementById('pop');
+let gs=null,aid=null,lt=0,uid=1;
+function start(m){initA();const ez=m==='easy';gs={m,gold:ez?300:500,hp:100,wi:0,ws:ez?WE:WM,rew:ez?100:200,sq:[],st:1,en:[],tw:[],pr:[],ef:[],sel:null,pse:false,over:false};document.getElementById('m-lbl').textContent='Режим: '+(ez?'Лёгкий':'Средний');document.getElementById('end-m').classList.add('hidden');document.getElementById('btn-pse').textContent='⏸';cPop();loadW(0);hud();scr('game-screen');rsz();lt=performance.now();if(aid)cancelAnimationFrame(aid);aid=requestAnimationFrame(loop)}
+function loadW(i){gs.wi=i;gs.sq=[...gs.ws[i]];gs.st=1.2;hud()}
+function hud(){if(!gs)return;document.getElementById('h-gold').textContent=gs.gold;document.getElementById('h-wave').textContent=`Волна ${gs.wi+1} / ${gs.ws.length}`}
+function toMenu(){if(aid)cancelAnimationFrame(aid);gs=null;cPop();scr('menu-screen')}
+function loop(now){const dt=Math.min((now-lt)/1000,.1);lt=now;if(gs&&!gs.pse&&!gs.over)upd(dt);if(gs)rnd();aid=requestAnimationFrame(loop)}
+function upd(dt){
+  if(gs.sq.length>0){gs.st-=dt;if(gs.st<=0){spE(gs.sq.shift());gs.st=2.5}}
+  else if(gs.en.length===0){gs.gold+=50;save.coins+=10;putSave();hud();if(gs.wi+1<gs.ws.length)loadW(gs.wi+1);else{endG(true);return}}
+  for(let i=gs.en.length-1;i>=0;i--){
+    const e=gs.en[i];
+    if(e.hp<=0){gs.gold+=10;save.coins+=e.c;putSave();hud();gs.ef.push({t:'r',x:e.x,y:e.y,r:8,mr:32,col:e.col,a:1});gs.en.splice(i,1);continue}
+    let blk=null;
+    for(const t of gs.tw)if(t.k==='sword'&&t.hp>0&&Math.hypot(e.x-t.x,e.y-t.y)<38){blk=t;break}
+    if(blk){e.at-=dt;if(e.at<=0){blk.hp-=e.dm;e.at=1.5;sfx('hit');gs.ef.push({t:'s',x:blk.x,y:blk.y,a:1});if(blk.hp<=0){gs.tw=gs.tw.filter(x=>x!==blk);if(gs.sel===blk.sid)cPop()}}}
+    else movE(e,dt);
+    if(e.pi>=PATH.length-1){gs.hp=Math.max(0,gs.hp-e.dm);gs.en.splice(i,1);sfx('hit');if(gs.hp<=0){endG(false);return}}
+  }
+  for(const t of gs.tw){
+    if(t.cd>0)t.cd-=dt;
+    if(t.k==='bow'){const tg=fTg(t.x,t.y,t.rng*RU);if(tg){t.ang=Math.atan2(tg.y-t.y,tg.x-t.x);if(t.cd<=0){gs.pr.push({k:'ar',x:t.x,y:t.y,tx:tg.x,ty:tg.y,tid:tg.id,sp:520,dm:t.dm,lv:t.lv});t.cd=t.rel;sfx('bow')}}}
+    else if(t.k==='mortar'){const tg=fTg(t.x,t.y,t.rng*RU);if(tg){t.ang=Math.atan2(tg.y-t.y,tg.x-t.x);if(t.cd<=0){gs.pr.push({k:'sh',x:t.x,y:t.y,tx:tg.x,ty:tg.y,sp:310,dm:t.dm,sr:85});t.cd=t.rel;sfx('mfire')}}}
+    else if(t.k==='sword'){const tg=fTg(t.x,t.y,52);if(tg&&t.cd<=0){tg.hp-=t.dm;pushB(tg,42);t.cd=t.rel;t.sw=.25;sfx('sword');sfx('hit');gs.ef.push({t:'s',x:t.x,y:t.y,a:1})}if(t.sw>0)t.sw-=dt}
+  }
+  for(let i=gs.pr.length-1;i>=0;i--){
+    const p=gs.pr[i];
+    if(p.k==='ar'){const lt2=gs.en.find(e=>e.id===p.tid&&e.hp>0);if(lt2){p.tx=lt2.x;p.ty=lt2.y}const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy);if(d<16){if(lt2){lt2.hp-=p.dm;sfx('hit')}gs.ef.push({t:'s',x:p.tx,y:p.ty,a:1});gs.pr.splice(i,1)}else{p.x+=dx/d*p.sp*dt;p.y+=dy/d*p.sp*dt;p.ang=Math.atan2(dy,dx)}}
+    else{const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy);if(d<16){for(const e of gs.en)if(Math.hypot(e.x-p.tx,e.y-p.ty)<=p.sr)e.hp-=p.dm;sfx('boom');gs.ef.push({t:'b',x:p.tx,y:p.ty,r:12,mr:p.sr,a:1});gs.pr.splice(i,1)}else{p.x+=dx/d*p.sp*dt;p.y+=dy/d*p.sp*dt}}
+  }
+  for(let i=gs.ef.length-1;i>=0;i--){const f=gs.ef[i];f.a-=dt*2.6;if(f.r!==undefined&&f.mr)f.r+=(f.mr-f.r)*dt*8;if(f.a<=0)gs.ef.splice(i,1)}
+}
+function spE(k){const c=ETYPES[k];gs.en.push({id:uid++,x:PATH[0].x,y:PATH[0].y,pi:0,hp:c.hp,mhp:c.hp,sp:c.sp*13,dm:c.dm,c:c.c,col:c.col,r:c.r,l:c.l,at:.4})}
+function fTg(x,y,rp){let b=null,bd=1e9;for(const e of gs.en){if(e.hp<=0)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<=rp&&d<bd){bd=d;b=e}}return b}
+function movE(e,dt){let s=e.sp*dt;while(s>0&&e.pi<PATH.length-1){const nx=PATH[e.pi+1],dx=nx.x-e.x,dy=nx.y-e.y,d=Math.hypot(dx,dy);if(d<=s){e.x=nx.x;e.y=nx.y;e.pi++;s-=d}else{e.x+=dx/d*s;e.y+=dy/d*s;s=0}}}
+function pushB(e,px){let r=px;while(r>0&&e.pi>=0){const pv=PATH[e.pi],dx=pv.x-e.x,dy=pv.y-e.y,d=Math.hypot(dx,dy);if(d<=r){e.x=pv.x;e.y=pv.y;r-=d;if(e.pi>0)e.pi--;else break}else{e.x+=dx/d*r;e.y+=dy/d*r;r=0}}}
+function endG(v){gs.over=true;cPop();const m=document.getElementById('end-m'),t=document.getElementById('e-tit'),d=document.getElementById('e-dsc');if(v){save.coins+=gs.rew;putSave();t.textContent='🎉 Победа!';t.style.color='#4ade80';d.textContent=`Награда: +${gs.rew} монет для магазина!`}else{t.textContent='💀 Поражение';t.style.color='#f87171';d.textContent='Замок разрушен. Попробуйте ещё раз!'}m.classList.remove('hidden')}
+function rsz(){const w=document.getElementById('c-wrap'),dpr=window.devicePixelRatio||1;cv.width=w.clientWidth*dpr;cv.height=w.clientHeight*dpr}
+window.addEventListener('resize',rsz);
+function tr(){const s=Math.min(cv.width/1000,cv.height/1000);return{s,ox:(cv.width-1000*s)/2,oy:(cv.height-1000*s)/2}}
+function rnd(){
+  const{s,ox,oy}=tr();ctx.clearRect(0,0,cv.width,cv.height);ctx.save();ctx.translate(ox,oy);ctx.scale(s,s);
+  ctx.fillStyle='#86b065';ctx.fillRect(0,0,1000,1000);
+  ctx.fillStyle='#769f56';[[160,110,65],[470,85,80],[820,140,75],[140,880,70],[840,830,85]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fill()});
+  ctx.fillStyle='#4e7a34';[[135,105,16],[450,75,18],[500,95,14],[120,865,17],[825,815,20]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fill()});
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle='#9c7c54';ctx.lineWidth=76;dP();ctx.strokeStyle='#d9be96';ctx.lineWidth=64;dP();ctx.strokeStyle='#c4a67c';ctx.lineWidth=4;ctx.setLineDash([14,14]);dP();ctx.setLineDash([]);
+  const px=PATH[0].x,py=PATH[0].y;
+  ctx.fillStyle='#1e1b4b';ctx.beginPath();ctx.ellipse(px-10,py,30,44,0,0,6.29);ctx.fill();ctx.strokeStyle='#a855f7';ctx.lineWidth=6;ctx.stroke();
+  ctx.fillStyle='#6b21a8';ctx.beginPath();ctx.ellipse(px-10,py,16,26,0,0,6.29);ctx.fill();
+  ctx.fillStyle='#1e293b';ctx.fillRect(px-62,py-74,104,26);ctx.fillStyle='#fff';ctx.font='bold 17px sans-serif';ctx.textAlign='center';ctx.fillText('Портал',px-10,py-55);
+  const cx=PATH[PATH.length-1].x,cy=PATH[PATH.length-1].y;
+  ctx.fillStyle='#cbd5e1';ctx.strokeStyle='#334155';ctx.lineWidth=3;ctx.fillRect(cx-42,cy-55,84,70);ctx.strokeRect(cx-42,cy-55,84,70);
+  ctx.fillStyle='#2563eb';[[-30,-55],[0,-70],[30,-55]].forEach(([dx,dy])=>{ctx.beginPath();ctx.moveTo(cx+dx-18,cy+dy);ctx.lineTo(cx+dx,cy+dy-26);ctx.lineTo(cx+dx+18,cy+dy);ctx.closePath();ctx.fill()});
+  ctx.fillStyle='#78350f';ctx.beginPath();ctx.arc(cx,cy+15,16,Math.PI,0);ctx.fill();
+  ctx.fillStyle='#0f172a';ctx.fillRect(cx-55,cy+26,110,22);ctx.fillStyle=gs.hp>40?'#16a34a':'#dc2626';ctx.fillRect(cx-53,cy+28,106*(gs.hp/100),18);
+  ctx.fillStyle='#fff';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText(gs.hp+' %',cx,cy+43);
+  if(gs.sel!==null){const st=gs.tw.find(t=>t.sid===gs.sel);if(st&&st.rng){ctx.beginPath();ctx.arc(st.x,st.y,st.rng*RU,0,6.29);ctx.fillStyle='rgba(56,189,248,.14)';ctx.fill();ctx.strokeStyle='rgba(56,189,248,.75)';ctx.lineWidth=3;ctx.stroke()}}
+  for(const sl of SLOTS)if(!gs.tw.find(t=>t.sid===sl.id)){const r=sl.t==='r'?36:22;ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.arc(sl.x,sl.y+4,r,0,6.29);ctx.fill();ctx.fillStyle=sl.t==='r'?'#f1f5f9':'#fef3c7';ctx.beginPath();ctx.arc(sl.x,sl.y,r,0,6.29);ctx.fill();ctx.strokeStyle=sl.t==='r'?'#475569':'#d97706';ctx.lineWidth=3;ctx.stroke();const ps=sl.t==='r'?12:8;ctx.strokeStyle='#334155';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(sl.x-ps,sl.y);ctx.lineTo(sl.x+ps,sl.y);ctx.moveTo(sl.x,sl.y-ps);ctx.lineTo(sl.x,sl.y+ps);ctx.stroke()}
+  for(const t of gs.tw){
+    ctx.save();ctx.translate(t.x,t.y);
+    if(t.k==='bow'){ctx.fillStyle=t.lv===2?'#b45309':'#78350f';ctx.beginPath();ctx.arc(0,0,36,0,6.29);ctx.fill();ctx.strokeStyle=t.lv===2?'#fbbf24':'#451a03';ctx.lineWidth=4;ctx.stroke();ctx.rotate(t.ang||0);ctx.strokeStyle=t.lv===2?'#f59e0b':'#d97706';ctx.lineWidth=6;ctx.beginPath();ctx.arc(-4,0,22,-1.4,1.4);ctx.stroke();ctx.strokeStyle='#f8fafc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-2,-21);ctx.lineTo(-10,0);ctx.lineTo(-2,21);ctx.stroke()}
+    else if(t.k==='mortar'){ctx.fillStyle='#57534e';ctx.beginPath();ctx.arc(0,0,38,0,6.29);ctx.fill();ctx.strokeStyle='#292524';ctx.lineWidth=4;ctx.stroke();ctx.rotate(t.ang||0);ctx.fillStyle='#78350f';ctx.fillRect(-14,-14,36,28);ctx.strokeStyle='#1c1917';ctx.lineWidth=3;ctx.strokeRect(-14,-14,36,28)}
+    else{ctx.fillStyle=t.lv===2?'#d97706':'#92400e';ctx.beginPath();ctx.arc(0,0,24,0,6.29);ctx.fill();ctx.strokeStyle='#fef3c7';ctx.lineWidth=3;ctx.stroke();ctx.save();if(t.sw>0)ctx.rotate(Math.sin(t.sw*25)*1.1);ctx.fillStyle=t.lv===2?'#f59e0b':'#cbd5e1';ctx.fillRect(-4,-22,8,26);ctx.fillStyle='#451a03';ctx.fillRect(-10,2,20,5);ctx.restore();ctx.fillStyle='#0f172a';ctx.fillRect(-20,26,40,6);ctx.fillStyle='#22c55e';ctx.fillRect(-19,27,38*Math.max(0,t.hp/t.mhp),4)}
+    ctx.restore();
+  }
+  for(const e of gs.en){ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(e.x,e.y+5,e.r,0,6.29);ctx.fill();ctx.fillStyle=e.col;ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,6.29);ctx.fill();ctx.strokeStyle='#0f172a';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#fff';ctx.font=e.l==='БОСС'?'bold 11px sans-serif':'bold 14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e.l,e.x,e.y);const w=e.r*2.1;ctx.fillStyle='#0f172a';ctx.fillRect(e.x-w/2,e.y-e.r-11,w,6);ctx.fillStyle='#4ade80';ctx.fillRect(e.x-w/2+1,e.y-e.r-10,(w-2)*Math.max(0,e.hp/e.mhp),4)}
+  for(const p of gs.pr){if(p.k==='ar'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ang||0);ctx.strokeStyle=p.lv===2?'#f97316':'#451a03';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(14,0);ctx.stroke();ctx.fillStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(18,0);ctx.lineTo(8,-6);ctx.lineTo(8,6);ctx.closePath();ctx.fill();ctx.restore()}else{ctx.fillStyle='#1e293b';ctx.beginPath();ctx.arc(p.x,p.y,11,0,6.29);ctx.fill();ctx.fillStyle='#f97316';ctx.beginPath();ctx.arc(p.x-3,p.y-3,4,0,6.29);ctx.fill()}}
+  for(const f of gs.ef){ctx.save();ctx.globalAlpha=Math.max(0,f.a);if(f.t==='b'){ctx.fillStyle='#f97316';ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill();ctx.strokeStyle='#fef08a';ctx.lineWidth=4;ctx.stroke()}else if(f.t==='r'){ctx.strokeStyle=f.col;ctx.lineWidth=4;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.stroke()}else{ctx.strokeStyle='#fef08a';ctx.lineWidth=4;ctx.beginPath();ctx.arc(f.x,f.y,24,0,6.29);ctx.stroke()}ctx.restore()}
+  ctx.restore();
+}
+function dP(){ctx.beginPath();ctx.moveTo(PATH[0].x,PATH[0].y);for(let i=1;i<PATH.length;i++)ctx.lineTo(PATH[i].x,PATH[i].y);ctx.stroke()}
+cv.addEventListener('pointerdown',ev=>{if(!gs||gs.over)return;const rc=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1,{s,ox,oy}=tr(),lx=((ev.clientX-rc.left)*dpr-ox)/s,ly=((ev.clientY-rc.top)*dpr-oy)/s,sl=SLOTS.find(x=>Math.hypot(lx-x.x,ly-x.y)<=(x.t==='r'?44:32));if(sl){gs.sel=sl.id;oPop(sl,ev.clientX-rc.left,ev.clientY-rc.top)}else cPop()});
+function cPop(){if(gs)gs.sel=null;pop.classList.add('hidden')}
+function oPop(sl,sx,sy){
+  const t=gs.tw.find(x=>x.sid===sl.id);let h='';
+  if(!t){
+    if(sl.t==='r'){h+=`<h4>Построить башню</h4><button type="button" class="p-btn p-b" ${gs.gold<150?'disabled':''} onclick="bTw(${sl.id},'bow')">🏹 Дерев. лук (150 зол.)</button>`;h+=save.u.mortar?`<button type="button" class="p-btn p-b" ${gs.gold<350?'disabled':''} onclick="bTw(${sl.id},'mortar')">💣 Мортира (350 зол.)</button>`:`<button type="button" class="p-btn p-b" disabled>💣 Мортира (в магазине)</button>`}
+    else{h+=`<h4>Построить ближника</h4>`;h+=save.u.sword?`<button type="button" class="p-btn p-b" ${gs.gold<200?'disabled':''} onclick="bTw(${sl.id},'sword')">⚔️ Дерев. меч (200 зол.)</button>`:`<button type="button" class="p-btn p-b" disabled>⚔️ Меч (в магазине)</button>`}
+  }else{
+    const sp=Math.floor(t.sp/2);
+    if(t.k==='bow'){h+=`<h4>${t.lv===1?'Деревянный лук':'Медный лук'} (Ур.${t.lv})</h4><div class="p-st">Урон: <b>${t.dm}</b><br>Скорострельность: <b>${t.rel} с</b><br>Радиус: <b>${t.rng}</b></div>`;if(t.lv===1)h+=`<button type="button" class="p-btn p-u" ${gs.gold<200?'disabled':''} onclick="uTw(${sl.id})">⬆ Медный лук (200 зол.)</button>`}
+    else if(t.k==='mortar'){h+=`<h4>Деревянная мортира</h4><div class="p-st">Урон (сплеш): <b>${t.dm}</b><br>Скорострельность: <b>${t.rel} с</b><br>Радиус: <b>${t.rng}</b></div>`}
+    else{h+=`<h4>${t.lv===1?'Деревянный меч':'Медный меч'} (Ур.${t.lv})</h4><div class="p-st">Здоровье: <b>${Math.max(0,t.hp)}/${t.mhp}</b><br>Урон: <b>${t.dm}</b><br>Скорость атаки: <b>${t.rel} с</b></div>`;if(t.lv===1)h+=`<button type="button" class="p-btn p-u" ${gs.gold<300?'disabled':''} onclick="uTw(${sl.id})">⬆ Медный меч (300 зол.)</button>`}
+    h+=`<button type="button" class="p-btn p-s" onclick="sTw(${sl.id})">💰 Продать (+${sp} зол.)</button>`;
+  }
+  pop.innerHTML=h;pop.classList.remove('hidden');const w=document.getElementById('c-wrap'),pw=175,ph=pop.offsetHeight||130;pop.style.left=Math.min(Math.max(8,sx-pw/2),w.clientWidth-pw-8)+'px';pop.style.top=(sy-ph-24<48?sy+24:sy-ph-24)+'px';
+}
+window.bTw=(sid,k)=>{const sl=SLOTS.find(x=>x.id===sid);if(!sl)return;if(k==='bow'&&gs.gold>=150){gs.gold-=150;gs.tw.push({sid,k:'bow',lv:1,x:sl.x,y:sl.y,dm:5,rel:3,rng:10,cd:0,ang:0,sp:150})}else if(k==='mortar'&&gs.gold>=350&&save.u.mortar){gs.gold-=350;gs.tw.push({sid,k:'mortar',lv:1,x:sl.x,y:sl.y,dm:10,rel:5,rng:14,cd:0,ang:0,sp:350})}else if(k==='sword'&&gs.gold>=200&&save.u.sword){gs.gold-=200;gs.tw.push({sid,k:'sword',lv:1,x:sl.x,y:sl.y,hp:20,mhp:20,dm:10,rel:5,cd:0,sw:0,sp:200})}hud();cPop()};
+window.uTw=sid=>{const t=gs.tw.find(x=>x.sid===sid);if(!t||t.lv!==1)return;if(t.k==='bow'&&gs.gold>=200){gs.gold-=200;t.lv=2;t.dm=10;t.rel=3;t.rng=11;t.sp+=200}else if(t.k==='sword'&&gs.gold>=300){gs.gold-=300;t.lv=2;t.dm=20;t.mhp=45;t.hp=45;t.rel=4;t.sp+=300}hud();cPop()};
+window.sTw=sid=>{const i=gs.tw.findIndex(x=>x.sid===sid);if(i===-1)return;gs.gold+=Math.floor(gs.tw[i].sp/2);gs.tw.splice(i,1);hud();cPop()};
+document.getElementById('btn-play').onclick=()=>{initA();scr('diff-screen')};
+document.getElementById('btn-shop').onclick=()=>{initA();updShop();scr('shop-screen')};
+document.getElementById('btn-easy').onclick=()=>start('easy');
+document.getElementById('btn-med').onclick=()=>start('medium');
+document.getElementById('btn-d-back').onclick=()=>scr('menu-screen');
+document.getElementById('btn-s-back').onclick=()=>scr('menu-screen');
+document.getElementById('buy-sword').onclick=()=>buy('sword',200);
+document.getElementById('buy-mortar').onclick=()=>buy('mortar',550);
+document.getElementById('btn-snd').onclick=()=>{snd=!snd;document.getElementById('btn-snd').textContent=snd?'🔊':'🔇'};
+document.getElementById('btn-pse').onclick=()=>{if(!gs||gs.over)return;gs.pse=!gs.pse;document.getElementById('btn-pse').textContent=gs.pse?'▶':'⏸'};
+document.getElementById('btn-g-menu').onclick=toMenu;
+document.getElementById('btn-e-menu').onclick=toMenu;
+</script>
+</body>
+</html>
+PE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Tower Defense</title>
 <style>
@@ -352,31 +593,4 @@
       <div class="hud-wave" id="hud-wave-val">Волна 1 / 15</div>
       <div class="hud-controls">
         <button class="icon-btn" id="btn-sound" onclick="toggleSound()">🔊</button>
-        <button class="icon-btn" id="btn-pause" onclick="togglePause()">⏸</button>
-      </div>
-      <canvas id="gameCanvas"></canvas>
-      <div id="popover" class="hidden"></div>
-
-      <div id="end-modal" class="hidden">
-        <h2 id="end-title">Победа!</h2>
-        <p id="end-desc">Награда получена</p>
-        <button class="btn btn-play" onclick="exitToMenu()">В главное меню</button>
-      </div>
-    </div>
-    <div class="bottom-bar">
-      <span id="mode-label" style="color:#94a3b8;">Режим: Лёгкий</span>
-      <button class="btn-mini-menu" onclick="exitToMenu()">← В меню</button>
-    </div>
-  </div>
-
-</div>
-
-<script>
-// ================= ЗВУКОВОЙ ДВИЖОК (Web Audio API) =================
-let audioCtx = null;
-let soundEnabled = true;
-
-function initAudio() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
+        <button class="icon-btn" id="btn-pause" onclick="togglePause()"
