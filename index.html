@@ -19,11 +19,11 @@ h1{font-size:38px;margin-bottom:8px;text-align:center;text-shadow:0 4px 16px rgb
 #gs{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
 #cw{position:relative;flex:1;width:100%;overflow:hidden}
 canvas{width:100%;height:100%;display:block;touch-action:manipulation}
-.hg{position:absolute;top:10px;left:10px;background:rgba(15,23,42,.92);border:1.5px solid #eab308;border-radius:11px;padding:6px 11px;font-size:13px;font-weight:700;color:#facc15;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-.hw{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);border:1.5px solid #38bdf8;border-radius:11px;padding:6px 13px;font-size:13px;font-weight:700;z-index:5;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.hg{position:absolute;top:10px;left:10px;background:rgba(15,23,42,.92);border:1.5px solid #eab308;border-radius:11px;padding:6px 11px;font-size:13px;font-weight:700;color:#facc15;z-index:5}
+.hw{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);border:1.5px solid #38bdf8;border-radius:11px;padding:6px 13px;font-size:13px;font-weight:700;z-index:5;white-space:nowrap}
 .hc{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:6}
-.ib{width:35px;height:35px;border-radius:10px;border:1px solid #475569;background:rgba(15,23,42,.92);color:#fff;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-#pop{position:absolute;background:rgba(15,23,42,.96);border:1.5px solid #64748b;border-radius:12px;padding:9px 10px;z-index:10;width:176px;font-size:12px;box-shadow:0 10px 25px rgba(0,0,0,.7)}
+.ib{width:35px;height:35px;border-radius:10px;border:1px solid #475569;background:rgba(15,23,42,.92);color:#fff;font-size:15px}
+#pop{position:absolute;background:rgba(15,23,42,.96);border:1.5px solid #64748b;border-radius:12px;padding:9px 10px;z-index:10;width:176px;font-size:12px}
 #pop h4{font-size:12px;margin-bottom:5px;border-bottom:1px solid #334155;padding-bottom:4px}
 .ps{color:#cbd5e1;font-size:11px;line-height:1.45;margin-bottom:6px}
 .pb{width:100%;padding:6px 8px;margin-top:4px;border:none;border-radius:8px;font-size:11px;font-weight:700;color:#fff;text-align:left}
@@ -63,7 +63,6 @@ const lW=i=>{g.wi=i;g.sq=[...g.ws[i]];g.st=1.2;hud()};
 const hud=()=>{if(!g)return;document.getElementById('hg-v').textContent=g.g;document.getElementById('hw-v').textContent=`Волна ${g.wi+1} / ${g.ws.length}`};
 const toM=()=>{if(aid)cancelAnimationFrame(aid);g=null;cP();scr('s-m')};
 const lp=now=>{const dt=Math.min((now-lt)/1e3,.1);lt=now;tm+=dt;if(g&&!g.ps&&!g.ov)upd(dt);if(g)rnd();aid=requestAnimationFrame(lp)};
-<script>
 function upd(dt){
   if(g.sq.length){g.st-=dt;if(g.st<=0){const c=ET[g.sq.shift()];g.en.push({id:uid++,x:P[0][0],y:P[0][1],pi:0,hp:c[0],mh:c[0],sp:c[1]*13,dm:c[2],c:c[3],col:c[4],r:c[5],l:c[6],at:.4});g.st=2.5}}
   else if(!g.en.length){g.g+=50;sv.c+=10;pSv();hud();if(g.wi+1<g.ws.length)lW(g.wi+1);else{end(1);return}}
@@ -99,31 +98,22 @@ const rsz=()=>{const w=document.getElementById('cw'),dpr=window.devicePixelRatio
 const tr=()=>{const s=Math.min(cv.width/1e3,cv.height/1e3);return{s,ox:(cv.width-1e3*s)/2,oy:(cv.height-1e3*s)/2}};
 function rnd(){
   const{s,ox,oy}=tr();ctx.clearRect(0,0,cv.width,cv.height);ctx.save();ctx.translate(ox,oy);ctx.scale(s,s);
-  // Карта с мягкой рамкой и градиентом травы
   const gr=ctx.createLinearGradient(0,0,0,1e3);gr.addColorStop(0,'#82b360');gr.addColorStop(1,'#5f9141');
-  ctx.fillStyle=gr;ctx.beginPath();ctx.roundRect(12,12,976,976,36);ctx.fill();
-  ctx.strokeStyle='#3d6328';ctx.lineWidth=8;ctx.stroke();
-  // Цветочки и травинки
+  ctx.fillStyle=gr;ctx.beginPath();ctx.roundRect(12,12,976,976,36);ctx.fill();ctx.strokeStyle='#3d6328';ctx.lineWidth=8;ctx.stroke();
   FLW.forEach(([x,y,c])=>{ctx.fillStyle=c;for(let a=0;a<5;a++){ctx.beginPath();ctx.arc(x+Math.cos(a*1.25)*5,y+Math.sin(a*1.25)*5,3,0,6.29);ctx.fill()}ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,2,0,6.29);ctx.fill()});
-  // Объёмная тропинка с бордюром и колеёй
   const dP=()=>{ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);P.slice(1).forEach(p=>ctx.lineTo(p[0],p[1]));ctx.stroke()};
   ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=84;dP();
   ctx.strokeStyle='#7c5e3c';ctx.lineWidth=78;dP();ctx.strokeStyle='#d4b68c';ctx.lineWidth=66;dP();
   ctx.strokeStyle='#e6cda7';ctx.lineWidth=46;dP();ctx.strokeStyle='#bfa074';ctx.lineWidth=4;ctx.setLineDash([16,16]);dP();ctx.setLineDash([]);
-  // Деревья с пышными кронами
   DEC.forEach(([x,y,r])=>{ctx.fillStyle='rgba(0,0,0,.24)';ctx.beginPath();ctx.arc(x+6,y+10,r,0,6.29);ctx.fill();ctx.fillStyle='#2d5a27';ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fill();ctx.fillStyle='#3f7a36';ctx.beginPath();ctx.arc(x-r*.2,y-r*.2,r*.72,0,6.29);ctx.fill();ctx.fillStyle='#589c4c';ctx.beginPath();ctx.arc(x-r*.3,y-r*.3,r*.38,0,6.29);ctx.fill()});
-  // Вихревой портал
   ctx.save();ctx.translate(80,230);ctx.fillStyle='#1e1b4b';ctx.beginPath();ctx.ellipse(0,0,32,48,0,0,6.29);ctx.fill();ctx.strokeStyle='#a855f7';ctx.lineWidth=6;ctx.stroke();ctx.rotate(tm*2.5);ctx.strokeStyle='#f0abfc';ctx.lineWidth=3.5;ctx.setLineDash([12,10]);ctx.beginPath();ctx.arc(0,0,20,0,6.29);ctx.stroke();ctx.restore();
   ctx.fillStyle='rgba(15,23,42,.92)';ctx.beginPath();ctx.roundRect(30,152,100,26,8);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.fillText('Портал',80,170);
-  // Каменный замок с башнями и флагами
   ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(864,316,92,76);ctx.fillStyle='#cbd5e1';ctx.strokeStyle='#334155';ctx.lineWidth=3;ctx.fillRect(868,310,84,70);ctx.strokeRect(868,310,84,70);
   ctx.fillStyle='#2563eb';[880,910,940].forEach((bx,i)=>{const by=i===1?294:310;ctx.beginPath();ctx.moveTo(bx-16,by);ctx.lineTo(bx,by-24);ctx.lineTo(bx+16,by);ctx.closePath();ctx.fill();ctx.fillStyle='#ef4444';ctx.fillRect(bx,by-32,12,7);ctx.fillStyle='#2563eb'});
   ctx.fillStyle='#78350f';ctx.beginPath();ctx.arc(910,380,15,Math.PI,0);ctx.fill();
   ctx.fillStyle='#0f172a';ctx.beginPath();ctx.roundRect(855,392,110,22,6);ctx.fill();ctx.fillStyle=g.hp>40?'#16a34a':'#dc2626';ctx.fillRect(857,394,106*(g.hp/100),18);ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText(g.hp+' %',910,408);
-  // Радиус и слоты
   if(g.sel!==null){const st=g.tw.find(t=>t.sid===g.sel);if(st&&st.k!=='sw'){ctx.beginPath();ctx.arc(st.x,st.y,st.rg*22,0,6.29);ctx.fillStyle='rgba(56,189,248,.16)';ctx.fill();ctx.strokeStyle='rgba(56,189,248,.85)';ctx.lineWidth=3;ctx.stroke()}}
   SL.forEach(([id,t,x,y])=>{if(!g.tw.find(w=>w.sid===id)){const r=t==='r'?36:22;ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(x,y+5,r,0,6.29);ctx.fill();ctx.fillStyle=t==='r'?'#f8fafc':'#fef3c7';ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fill();ctx.strokeStyle=t==='r'?'#475569':'#d97706';ctx.lineWidth=3;ctx.stroke();const p=t==='r'?11:7;ctx.strokeStyle='#334155';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-p,y);ctx.lineTo(x+p,y);ctx.moveTo(x,y-p);ctx.lineTo(x,y+p);ctx.stroke()}});
-  // Детализированные башни
   g.tw.forEach(t=>{ctx.save();ctx.translate(t.x,t.y);ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.arc(0,6,t.k==='sw'?24:36,0,6.29);ctx.fill();
     if(t.k==='bw'){ctx.fillStyle=t.lv===2?'#b45309':'#78350f';ctx.beginPath();ctx.arc(0,0,36,0,6.29);ctx.fill();ctx.strokeStyle=t.lv===2?'#fbbf24':'#451a03';ctx.lineWidth=4;ctx.stroke();ctx.rotate(t.ang||0);ctx.strokeStyle=t.lv===2?'#f59e0b':'#d97706';ctx.lineWidth=6;ctx.beginPath();ctx.arc(-4,0,22,-1.35,1.35);ctx.stroke();const pull=t.an>0?-16:-8;ctx.strokeStyle='#f8fafc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-2,-21);ctx.lineTo(pull,0);ctx.lineTo(-2,21);ctx.stroke()}
     else if(t.k==='mr'){ctx.fillStyle='#57534e';ctx.beginPath();ctx.arc(0,0,38,0,6.29);ctx.fill();ctx.strokeStyle='#292524';ctx.lineWidth=4;ctx.stroke();ctx.rotate(t.ang||0);const rec=t.an>0?-6:0;ctx.fillStyle='#78350f';ctx.fillRect(-14+rec,-14,36,28);ctx.strokeStyle='#1c1917';ctx.lineWidth=3;ctx.strokeRect(-14+rec,-14,36,28);ctx.fillStyle='#1c1917';ctx.beginPath();ctx.arc(22+rec,0,10,0,6.29);ctx.fill()}
