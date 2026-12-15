@@ -60,7 +60,6 @@ let ac=null,sn=true;
 const iA=()=>{try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}if(ac&&ac.state==='suspended')ac.resume()}catch(e){}};
 const sfx=t=>{if(!sn)return;try{iA();if(!ac)return;const n=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const m={bow:['triangle',190,560,.18,.45],hit:['sine',320,85,.11,.5],sw:['sawtooth',450,105,.17,.42],mf:['square',125,52,.26,.52],bm:['sawtooth',105,26,.36,.62]}[t];o.type=m[0];o.frequency.setValueAtTime(m[1],n);o.frequency.exponentialRampToValueAtTime(m[2],n+m[3]);g.gain.setValueAtTime(m[4],n);g.gain.exponentialRampToValueAtTime(.001,n+m[3]);o.start(n);o.stop(n+m[3])}catch(e){}};
 
-// Генератор процедурных текстур травы и пустынного песка для высокой детализации
 function makeTex(isDesert){
   const c=document.createElement('canvas');c.width=128;c.height=128;const x=c.getContext('2d');
   x.fillStyle=isDesert?'#eab968':'#6da14c';x.fillRect(0,0,128,128);
@@ -109,7 +108,7 @@ const ex=g=>g.flatMap(([t,n])=>Array(n).fill(t));
 const WE=[[[1,10]],[[1,15]],[[1,10],[2,2]],[[1,12],[2,4]],[[1,8],[2,6]],[[1,2],[2,2],[3,2]],[[2,3],[3,2]],[[2,4],[3,3]],[[2,6],[3,4]],[[2,3],[3,3],[4,1]],[[4,5],[3,3]],[[4,6],[3,4]],[[1,25]],[[1,10],[4,5],[3,5]],[['b1',1]]].map(ex);
 const WM=[[[1,6],[2,2]],[[1,4],[2,4]],[[2,5],[3,1]],[[2,6],[3,2]],[[2,10]],[[3,5],[4,4]],[[5,3]],[[5,5]],[[4,12]],[[5,6],[3,3]],[[5,6]],[[5,8]],[[5,10]],[[5,13]],[[6,5]],[[6,7]],[[6,8]],[[6,10]],[[6,15]],[['b2',1]]].map(ex);
 const P=[[90,230],[200,230],[200,740],[375,740],[375,210],[560,210],[560,740],[745,740],[745,370],[910,370]];
-const SL=[[0,'r',115,460],[1,'r',288,280],[2,'r',288,630],[3,'r',468,310],[4,'r',652,310],[5,'r',652,630],[6,'r',830,495],[7,'m',200,740],[8,'m',375,210],[9,'m',560,740]];
+const SL=[[0,'r',115,485],[1,'r',288,300],[2,'r',288,630],[3,'r',468,300],[4,'r',652,300],[5,'r',652,630],[6,'r',830,485],[7,'m',200,740],[8,'m',375,210],[9,'m',560,740]];
 const DEC=[[130,90,42],[465,70,48],[845,115,44],[115,890,46],[470,910,40],[855,860,52]];
 const FLW=[[150,350,'#fef08a'],[275,440,'#f472b6'],[465,520,'#60a5fa'],[650,470,'#fef08a'],[825,650,'#f472b6'],[300,850,'#60a5fa']];
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),pop=document.getElementById('pop'),appEl=document.getElementById('app');
