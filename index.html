@@ -7,122 +7,48 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   body {
-    background: #090d16;
-    color: #fff;
+    background: #090d16; color: #fff;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; overflow: hidden;
   }
   #game-wrapper {
     position: relative;
-    width: min(100vw, 100vh);
-    height: min(100vw, 100vh);
-    aspect-ratio: 1 / 1;
-    background: #0f172a;
-    overflow: hidden;
-    box-shadow: 0 0 40px rgba(0,0,0,0.9);
+    width: min(100vw, 100vh); height: min(100vw, 100vh);
+    aspect-ratio: 1 / 1; background: #0f172a;
+    overflow: hidden; box-shadow: 0 0 40px rgba(0,0,0,0.9);
   }
-  canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
+  canvas { width: 100%; height: 100%; display: block; }
   .screen {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    pointer-events: auto;
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 10; pointer-events: auto;
   }
   .hidden { display: none !important; }
-
-  /* Главное меню */
-  #menu-screen {
-    background: radial-gradient(circle at 50% 30%, #1e3a8a 0%, #0f172a 70%, #090d16 100%);
-  }
-  .title-box {
-    text-align: center;
-    margin-bottom: 28px;
-    z-index: 2;
-  }
+  #menu-screen { background: radial-gradient(circle at 50% 30%, #1e3a8a 0%, #0f172a 70%, #090d16 100%); }
+  .title-box { text-align: center; margin-bottom: 28px; z-index: 2; }
   .title-box h1 {
-    font-size: clamp(28px, 6vw, 54px);
-    font-weight: 900;
-    letter-spacing: 3px;
-    color: #f8fafc;
-    text-shadow: 0 4px 18px rgba(56, 189, 248, 0.7), 0 2px 0 #1e293b;
+    font-size: clamp(28px, 6vw, 54px); font-weight: 900; letter-spacing: 3px;
+    color: #f8fafc; text-shadow: 0 4px 18px rgba(56,189,248,0.7), 0 2px 0 #1e293b;
   }
-  .title-sub {
-    margin-top: 6px;
-    font-size: clamp(13px, 2.2vw, 18px);
-    color: #bae6fd;
-    font-weight: 600;
-  }
-  .menu-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: min(260px, 65%);
-    z-index: 2;
-  }
+  .title-sub { margin-top: 6px; font-size: clamp(13px, 2.2vw, 18px); color: #bae6fd; font-weight: 600; }
+  .menu-buttons { display: flex; flex-direction: column; gap: 14px; width: min(260px, 65%); z-index: 2; }
   .btn {
-    border: none;
-    border-radius: 14px;
-    padding: 14px 20px;
-    font-size: clamp(16px, 2.6vw, 21px);
-    font-weight: 800;
-    color: #fff;
-    cursor: pointer;
-    transition: transform 0.12s, filter 0.12s;
-    box-shadow: 0 5px 0 rgba(0,0,0,0.35);
-    text-align: center;
+    border: none; border-radius: 14px; padding: 14px 20px;
+    font-size: clamp(16px, 2.6vw, 21px); font-weight: 800; color: #fff;
+    cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,0.35); text-align: center;
   }
   .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.35); }
-  .btn:hover { filter: brightness(1.08); }
   .btn-play { background: linear-gradient(180deg, #22c55e, #15803d); }
   .btn-shop { background: linear-gradient(180deg, #f59e0b, #b45309); }
-  .btn-back {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    padding: 8px 14px;
-    font-size: 14px;
-    background: #334155;
-    border-radius: 10px;
-    z-index: 5;
-  }
-  /* Выбор режима */
-  #mode-screen {
-    background: rgba(9, 13, 22, 0.94);
-    padding: 20px;
-  }
-  .mode-title {
-    font-size: clamp(22px, 4vw, 34px);
-    font-weight: 900;
-    margin-bottom: 20px;
-  }
-  .modes-grid {
-    display: flex;
-    gap: 12px;
-    width: 94%;
-    max-width: 780px;
-    justify-content: center;
-  }
+  .btn-back { position: absolute; top: 16px; left: 16px; padding: 8px 14px; font-size: 14px; background: #334155; border-radius: 10px; z-index: 5; }
+  #mode-screen { background: rgba(9, 13, 22, 0.94); padding: 20px; }
+  .mode-title { font-size: clamp(22px, 4vw, 34px); font-weight: 900; margin-bottom: 20px; }
+  .modes-grid { display: flex; gap: 12px; width: 94%; max-width: 780px; justify-content: center; }
   .mode-card {
-    flex: 1;
-    background: #1e293b;
-    border-radius: 16px;
-    padding: 16px 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    flex: 1; background: #1e293b; border-radius: 16px; padding: 16px 12px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
     border: 3px solid #475569;
   }
   .mode-easy { border-color: #22c55e; }
@@ -130,187 +56,64 @@
   .mode-hard { opacity: 0.65; border-color: #64748b; }
   .mode-card h3 { font-size: clamp(16px, 2.5vw, 22px); margin-bottom: 8px; }
   .mode-card p { font-size: clamp(11px, 1.7vw, 14px); color: #cbd5e1; margin-bottom: 14px; line-height: 1.35; }
-  .mode-btn {
-    margin-top: auto;
-    width: 100%;
-    padding: 10px 8px;
-    font-size: clamp(13px, 2vw, 16px);
-    border-radius: 10px;
-  }
-
-  /* Магазин */
-  #shop-screen {
-    background: rgba(9, 13, 22, 0.95);
-    padding: 16px;
-  }
-  .shop-header {
-    text-align: center;
-    margin-bottom: 14px;
-  }
+  .mode-btn { margin-top: auto; width: 100%; padding: 10px 8px; font-size: clamp(13px, 2vw, 16px); border-radius: 10px; }
+  #shop-screen { background: rgba(9, 13, 22, 0.95); padding: 16px; }
+  .shop-header { text-align: center; margin-bottom: 14px; }
   .shop-header h2 { font-size: clamp(22px, 4vw, 32px); font-weight: 900; }
   .coins-badge {
-    display: inline-block;
-    margin-top: 6px;
-    background: #1e293b;
-    border: 2px solid #f59e0b;
-    color: #fde047;
-    font-weight: 800;
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: clamp(14px, 2.2vw, 18px);
+    display: inline-block; margin-top: 6px; background: #1e293b; border: 2px solid #f59e0b;
+    color: #fde047; font-weight: 800; padding: 5px 14px; border-radius: 999px; font-size: clamp(14px, 2.2vw, 18px);
   }
-  .shop-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: min(460px, 92%);
-  }
+  .shop-list { display: flex; flex-direction: column; gap: 10px; width: min(460px, 92%); }
   .shop-item {
-    background: #1e293b;
-    border: 2px solid #334155;
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    background: #1e293b; border: 2px solid #334155; border-radius: 12px;
+    padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   .shop-item-info { flex: 1; }
   .shop-item-title { font-size: 15px; font-weight: 800; color: #f8fafc; }
   .shop-item-desc { font-size: 11.5px; color: #94a3b8; margin-top: 2px; line-height: 1.3; }
-  .shop-buy-btn {
-    padding: 8px 12px;
-    font-size: 13px;
-    border-radius: 9px;
-    background: linear-gradient(180deg, #f59e0b, #d97706);
-    white-space: nowrap;
-  }
-  .shop-buy-btn.owned {
-    background: #16a34a;
-    cursor: default;
-  }
-
-  /* Верхний HUD в игре */
+  .shop-buy-btn { padding: 8px 12px; font-size: 13px; border-radius: 9px; background: linear-gradient(180deg, #f59e0b, #d97706); white-space: nowrap; }
+  .shop-buy-btn.owned { background: #16a34a; cursor: default; }
   #hud {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    z-index: 6;
-    pointer-events: none;
+    position: absolute; top: 8px; left: 8px; right: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    z-index: 6; pointer-events: none;
   }
-  .hud-group {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    pointer-events: auto;
-  }
+  .hud-group { display: flex; align-items: center; gap: 4px; pointer-events: auto; }
   .hud-pill {
-    background: rgba(15, 23, 42, 0.88);
-    border: 1.5px solid #334155;
-    border-radius: 10px;
-    padding: 5px 8px;
-    font-size: clamp(11px, 2vw, 14px);
-    font-weight: 800;
-    white-space: nowrap;
+    background: rgba(15, 23, 42, 0.88); border: 1.5px solid #334155;
+    border-radius: 10px; padding: 5px 8px; font-size: clamp(11px, 2vw, 14px); font-weight: 800; white-space: nowrap;
   }
   .hud-btn {
-    background: rgba(15, 23, 42, 0.9);
-    border: 1.5px solid #475569;
-    color: #fff;
-    border-radius: 10px;
-    padding: 5px 8px;
-    font-size: clamp(11px, 2vw, 14px);
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
+    background: rgba(15, 23, 42, 0.9); border: 1.5px solid #475569; color: #fff;
+    border-radius: 10px; padding: 5px 8px; font-size: clamp(11px, 2vw, 14px); font-weight: 800; cursor: pointer; white-space: nowrap;
   }
-  .hud-icon-btn {
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-  }
-
-  /* Компактное всплывающее меню слота/башни */
+  .hud-icon-btn { width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; }
   #tower-popup {
-    position: absolute;
-    background: rgba(15, 23, 42, 0.96);
-    border: 2px solid #64748b;
-    border-radius: 12px;
-    padding: 8px 10px;
-    width: 196px;
-    z-index: 8;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.75);
-    font-size: 11.5px;
+    position: absolute; background: rgba(15, 23, 42, 0.96); border: 2px solid #64748b;
+    border-radius: 12px; padding: 8px 10px; width: 196px; z-index: 8;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.75); font-size: 11.5px;
   }
   .pop-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 800;
-    font-size: 12.5px;
-    color: #f8fafc;
-    margin-bottom: 5px;
-    border-bottom: 1px solid #334155;
-    padding-bottom: 4px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 800; font-size: 12.5px; color: #f8fafc; margin-bottom: 5px;
+    border-bottom: 1px solid #334155; padding-bottom: 4px;
   }
-  .pop-close {
-    background: none;
-    border: none;
-    color: #94a3b8;
-    font-size: 14px;
-    font-weight: 900;
-    cursor: pointer;
-    padding: 0 3px;
-  }
-  .pop-stats {
-    color: #cbd5e1;
-    line-height: 1.35;
-    margin-bottom: 6px;
-    font-size: 11px;
-  }
+  .pop-close { background: none; border: none; color: #94a3b8; font-size: 14px; font-weight: 900; cursor: pointer; padding: 0 3px; }
+  .pop-stats { color: #cbd5e1; line-height: 1.35; margin-bottom: 6px; font-size: 11px; }
   .pop-stats span { color: #4ade80; font-weight: 700; }
   .pop-actions { display: flex; flex-direction: column; gap: 5px; }
   .pop-btn {
-    border: none;
-    border-radius: 8px;
-    padding: 6px 8px;
-    font-size: 11px;
-    font-weight: 800;
-    color: #fff;
-    cursor: pointer;
-    text-align: left;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    border: none; border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 800;
+    color: #fff; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center;
   }
   .pop-btn-build { background: #16a34a; }
   .pop-btn-upgrade { background: #2563eb; }
   .pop-btn-sell { background: #dc2626; }
   .pop-btn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
   .pop-hint { color: #fbbf24; font-size: 11px; text-align: center; padding: 4px 0; }
-
-  /* Оверлеи паузы и конца игры */
-  #overlay-screen {
-    background: rgba(9, 13, 22, 0.85);
-    z-index: 12;
-  }
-  .overlay-box {
-    background: #1e293b;
-    border: 2px solid #475569;
-    border-radius: 18px;
-    padding: 22px 26px;
-    text-align: center;
-    width: min(320px, 85%);
-  }
+  #overlay-screen { background: rgba(9, 13, 22, 0.85); z-index: 12; }
+  .overlay-box { background: #1e293b; border: 2px solid #475569; border-radius: 18px; padding: 22px 26px; text-align: center; width: min(320px, 85%); }
   .overlay-box h2 { font-size: 26px; margin-bottom: 8px; }
   .overlay-box p { font-size: 14px; color: #cbd5e1; margin-bottom: 16px; }
   .overlay-btns { display: flex; flex-direction: column; gap: 10px; }
@@ -320,322 +123,57 @@
 <div id="game-wrapper">
   <canvas id="gameCanvas" width="1000" height="1000"></canvas>
   <canvas id="menuCanvas" width="1000" height="1000" style="position:absolute;inset:0;pointer-events:none;z-index:1;"></canvas>
-
-  <!-- Главное меню -->
   <div id="menu-screen" class="screen">
-    <div class="title-box">
-      <h1>TOWER DEFENSE</h1>
-      <div class="title-sub">❄ Защити свой замок от волн врагов ❄</div>
-    </div>
+    <div class="title-box"><h1>TOWER DEFENSE</h1><div class="title-sub">❄ Защити свой замок от волн врагов ❄</div></div>
     <div class="menu-buttons">
       <button class="btn btn-play" id="btn-open-modes">Играть</button>
       <button class="btn btn-shop" id="btn-open-shop">Магазин</button>
     </div>
   </div>
-
-  <!-- Выбор сложности -->
   <div id="mode-screen" class="screen hidden">
     <button class="btn btn-back" id="btn-modes-back">← Назад</button>
     <div class="mode-title">Выберите режим игры</div>
     <div class="modes-grid">
-      <div class="mode-card mode-easy">
-        <h3 style="color:#4ade80;">Лёгкий</h3>
-        <p>15 волн<br>Старт: 300 зол.<br>Зелёная лесная карта</p>
-        <button class="btn btn-play mode-btn" data-mode="easy">Начать</button>
-      </div>
-      <div class="mode-card mode-medium">
-        <h3 style="color:#fb923c;">Средний</h3>
-        <p>20 волн<br>Старт: 500 зол.<br>Пустынная карта</p>
-        <button class="btn btn-shop mode-btn" data-mode="medium">Начать</button>
-      </div>
-      <div class="mode-card mode-hard">
-        <h3 style="color:#94a3b8;">Сложный</h3>
-        <p>Повышенная сложность<br>Новые испытания</p>
-        <button class="btn mode-btn" style="background:#475569;" disabled>Скоро</button>
-      </div>
+      <div class="mode-card mode-easy"><h3 style="color:#4ade80;">Лёгкий</h3><p>15 волн<br>Старт: 300 зол.<br>Зелёная лесная карта</p><button class="btn btn-play mode-btn" data-mode="easy">Начать</button></div>
+      <div class="mode-card mode-medium"><h3 style="color:#fb923c;">Средний</h3><p>20 волн<br>Старт: 500 зол.<br>Пустынная карта</p><button class="btn btn-shop mode-btn" data-mode="medium">Начать</button></div>
+      <div class="mode-card mode-hard"><h3 style="color:#94a3b8;">Сложный</h3><p>Повышенная сложность<br>Новые испытания</p><button class="btn mode-btn" style="background:#475569;" disabled>Скоро</button></div>
     </div>
   </div>
-
-  <!-- Магазин -->
   <div id="shop-screen" class="screen hidden">
     <button class="btn btn-back" id="btn-shop-back">← В меню</button>
-    <div class="shop-header">
-      <h2>Магазин</h2>
-      <div class="coins-badge">🪙 Монеты: <span id="shop-coins">0</span></div>
-    </div>
+    <div class="shop-header"><h2>Магазин</h2><div class="coins-badge">🪙 Монеты: <span id="shop-coins">0</span></div></div>
     <div class="shop-list">
-      <div class="shop-item">
-        <div class="shop-item-info">
-          <div class="shop-item-title">⚔ Деревянный меч</div>
-          <div class="shop-item-desc">Ближний бой на оранжевых слотах · 20 HP · Урон 10 · 5с · Отталкивание · 200 зол.</div>
-        </div>
-        <button class="btn shop-buy-btn" id="buy-sword">200 монет</button>
-      </div>
-      <div class="shop-item">
-        <div class="shop-item-info">
-          <div class="shop-item-title">💣 Деревянная мортира</div>
-          <div class="shop-item-desc">Сплеш-урон на белых слотах · Урон 10 · 5с · Радиус 14 · 350 зол.</div>
-        </div>
-        <button class="btn shop-buy-btn" id="buy-mortar">550 монет</button>
-      </div>
+      <div class="shop-item"><div class="shop-item-info"><div class="shop-item-title">⚔ Деревянный меч</div><div class="shop-item-desc">Ближний бой на оранжевых слотах · 20 HP · Урон 10 · 5с · Отталкивание · 200 зол.</div></div><button class="btn shop-buy-btn" id="buy-sword">200 монет</button></div>
+      <div class="shop-item"><div class="shop-item-info"><div class="shop-item-title">💣 Деревянная мортира</div><div class="shop-item-desc">Сплеш-урон на белых слотах · Урон 10 · 5с · Радиус 14 · 350 зол.</div></div><button class="btn shop-buy-btn" id="buy-mortar">550 монет</button></div>
     </div>
   </div>
-
-  <!-- Верхний HUD -->
   <div id="hud" class="hidden">
-    <div class="hud-group">
-      <button class="hud-btn" id="btn-hud-menu">← Меню</button>
-      <div class="hud-pill" style="color:#fde047;">💰 <span id="hud-gold">300</span></div>
-    </div>
-    <div class="hud-group">
-      <div class="hud-pill">Волна <span id="hud-wave">1</span> / <span id="hud-max-wave">15</span></div>
-    </div>
-    <div class="hud-group">
-      <button class="hud-btn hud-icon-btn" id="btn-sound" title="Звук">🔊</button>
-      <button class="hud-btn hud-icon-btn" id="btn-pause" title="Пауза">⏸</button>
-    </div>
+    <div class="hud-group"><button class="hud-btn" id="btn-hud-menu">← Меню</button><div class="hud-pill" style="color:#fde047;">💰 <span id="hud-gold">300</span></div></div>
+    <div class="hud-group"><div class="hud-pill">Волна <span id="hud-wave">1</span> / <span id="hud-max-wave">15</span></div></div>
+    <div class="hud-group"><button class="hud-btn hud-icon-btn" id="btn-sound" title="Звук">🔊</button><button class="hud-btn hud-icon-btn" id="btn-pause" title="Пауза">⏸</button></div>
   </div>
-
-  <!-- Всплывающее меню башни -->
   <div id="tower-popup" class="hidden"></div>
-
-  <!-- Оверлей паузы / победы / поражения -->
-  <div id="overlay-screen" class="screen hidden">
-    <div class="overlay-box">
-      <h2 id="overlay-title">Пауза</h2>
-      <p id="overlay-desc">Игра приостановлена</p>
-      <div class="overlay-btns" id="overlay-btns"></div>
-    </div>
-  </div>
+  <div id="overlay-screen" class="screen hidden"><div class="overlay-box"><h2 id="overlay-title">Пауза</h2><p id="overlay-desc">Игра приостановлена</p><div class="overlay-btns" id="overlay-btns"></div></div></div>
 </div>
 <script>
 (() => {
-  const gameCanvas = document.getElementById('gameCanvas');
-  const ctx = gameCanvas.getContext('2d');
-  const menuCanvas = document.getElementById('menuCanvas');
-  const mctx = menuCanvas.getContext('2d');
-
-  // --- СОХРАНЕНИЯ МАГАЗИНА ---
-  let coins = parseInt(localStorage.getItem('td_coins') || '0', 10);
-  if (isNaN(coins)) coins = 0;
-  let unlocked = JSON.parse(localStorage.getItem('td_unlocked') || '{"sword":false,"mortar":false}');
-
-  function saveProgress() {
-    localStorage.setItem('td_coins', String(coins));
-    localStorage.setItem('td_unlocked', JSON.stringify(unlocked));
-  }
-
-  // --- ВШИТЫЕ КАРТЫ ПОЛЬЗОВАТЕЛЯ ---
-  const MAPS = {
-    easy: {
-      waypoints: [{"x":95,"y":500},{"x":230,"y":500},{"x":230,"y":250},{"x":500,"y":250},{"x":500,"y":780},{"x":750,"y":780},{"x":750,"y":480},{"x":910,"y":480}],
-      slots: [{"id":1,"x":156,"y":419,"kind":"white"},{"id":2,"x":236,"y":501,"kind":"orange"},{"id":3,"x":423,"y":332,"kind":"white"},{"id":4,"x":313,"y":330,"kind":"white"},{"id":5,"x":660,"y":691,"kind":"white"},{"id":6,"x":749,"y":777,"kind":"orange"},{"id":7,"x":579,"y":685,"kind":"white"},{"id":8,"x":826,"y":567,"kind":"white"},{"id":9,"x":503,"y":255,"kind":"orange"},{"id":10,"x":617,"y":517,"kind":"white"}],
-      theme: {"bgFill":"#4d7c0f","bgPatch":"#3f6212","roadBorder":"#5c3a1e","roadFill":"#9c6b3b","roadDash":"#e7c99b","decorPrimary":"#15803d","decorSecondary":"#16a34a"},
-      isDesert: false
-    },
-    medium: {
-      waypoints: [{"x":99,"y":690},{"x":257,"y":900},{"x":628,"y":896},{"x":615,"y":648},{"x":349,"y":350},{"x":641,"y":355},{"x":647,"y":240},{"x":822,"y":283}],
-      slots: [{"id":1,"x":307,"y":786,"kind":"white"},{"id":2,"x":270,"y":905,"kind":"orange"},{"id":3,"x":532,"y":802,"kind":"white"},{"id":4,"x":714,"y":348,"kind":"white"},{"id":5,"x":517,"y":425,"kind":"white"},{"id":6,"x":640,"y":348,"kind":"orange"},{"id":7,"x":525,"y":690,"kind":"white"},{"id":8,"x":424,"y":790,"kind":"white"},{"id":9,"x":619,"y":649,"kind":"orange"},{"id":10,"x":577,"y":276,"kind":"white"}],
-      theme: {"bgFill":"#d6a85a","bgPatch":"#c59445","roadBorder":"#5c3a1e","roadFill":"#9c6b3b","roadDash":"#e7c99b","decorPrimary":"#15803d","decorSecondary":"#16a34a"},
-      isDesert: true
-    }
-  };
-
-  // --- ХАРАКТЕРИСТИКИ БАШЕН ---
-  const RADIUS_UNIT = 25;
-  const TOWERS_DB = {
-    bow: {
-      slotKind: 'white',
-      levels: [
-        { name: 'Деревянный лук', cost: 150, damage: 5, cooldown: 3.0, range: 7, color: '#a16207', accent: '#fde047' },
-        { name: 'Медный лук', cost: 200, damage: 10, cooldown: 3.0, range: 8, color: '#ea580c', accent: '#fdba74' },
-        { name: 'Железный лук', cost: 300, damage: 15, cooldown: 2.9, range: 8, color: '#94a3b8', accent: '#f1f5f9' },
-        { name: 'Золотой лук', cost: 350, damage: 15, cooldown: 2.5, range: 9, color: '#eab308', accent: '#fef08a' },
-        { name: 'Алмазный лук', cost: 400, damage: 20, cooldown: 2.5, range: 9, color: '#06b6d4', accent: '#a5f3fc' },
-        { name: 'Незеритовый лук', cost: 450, damage: 20, cooldown: 2.0, range: 10, color: '#581c87', accent: '#e879f9' }
-      ]
-    },
-    sword: {
-      slotKind: 'orange',
-      levels: [
-        { name: 'Деревянный меч', cost: 200, hp: 20, damage: 10, cooldown: 5.0, range: 3.2, color: '#a16207', accent: '#fde047' },
-        { name: 'Медный меч', cost: 300, hp: 45, damage: 20, cooldown: 4.0, range: 3.4, color: '#ea580c', accent: '#fdba74' },
-        { name: 'Железный меч', cost: 350, hp: 50, damage: 30, cooldown: 3.5, range: 3.5, color: '#94a3b8', accent: '#f1f5f9' },
-        { name: 'Золотой меч', cost: 400, hp: 60, damage: 35, cooldown: 3.5, range: 3.6, color: '#eab308', accent: '#fef08a' },
-        { name: 'Алмазный меч', cost: 450, hp: 70, damage: 35, cooldown: 3.0, range: 3.7, color: '#06b6d4', accent: '#a5f3fc' },
-        { name: 'Незеритовый меч', cost: 500, hp: 75, damage: 35, cooldown: 2.5, range: 3.8, color: '#581c87', accent: '#e879f9' }
-      ]
-    },
-    mortar: {
-      slotKind: 'white',
-      levels: [
-        { name: 'Деревянная мортира', cost: 350, damage: 10, cooldown: 5.0, range: 14, color: '#a16207', accent: '#fb923c' },
-        { name: 'Медная мортира', cost: 400, damage: 15, cooldown: 5.0, range: 14, color: '#ea580c', accent: '#fdba74' },
-        { name: 'Железная мортира', cost: 450, damage: 15, cooldown: 4.5, range: 14, color: '#94a3b8', accent: '#f1f5f9' },
-        { name: 'Золотая мортира', cost: 500, damage: 20, cooldown: 4.5, range: 15, color: '#eab308', accent: '#fef08a' },
-        { name: 'Алмазная мортира', cost: 550, damage: 25, cooldown: 4.5, range: 15, color: '#06b6d4', accent: '#a5f3fc' },
-        { name: 'Незеритовая мортира', cost: 550, damage: 30, cooldown: 4.0, range: 15, color: '#581c87', accent: '#e879f9' }
-      ]
-    }
-  };
-
-  // --- ХАРАКТЕРИСТИКИ ВРАГОВ ---
-  const ENEMIES_DB = {
-    1: { hp: 10, speed: 7, damage: 5, coins: 1, color: '#22c55e', trim: '#14532d', radius: 18, boss: false },
-    2: { hp: 20, speed: 5, damage: 10, coins: 2, color: '#eab308', trim: '#713f12', radius: 20, boss: false },
-    3: { hp: 25, speed: 5, damage: 15, coins: 3, color: '#f97316', trim: '#7c2d12', radius: 21, boss: false },
-    4: { hp: 15, speed: 13, damage: 5, coins: 4, color: '#38bdf8', trim: '#0c4a6e', radius: 17, boss: false },
-    5: { hp: 40, speed: 5, damage: 25, coins: 5, color: '#a855f7', trim: '#3b0764', radius: 23, boss: false },
-    6: { hp: 55, speed: 3, damage: 35, coins: 6, color: '#ef4444', trim: '#7f1d1d', radius: 25, boss: false },
-    boss1: { hp: 75, speed: 3, damage: 30, coins: 15, color: '#16a34a', trim: '#fde047', radius: 34, boss: true },
-    boss2: { hp: 155, speed: 5, damage: 60, coins: 25, color: '#dc2626', trim: '#fde047', radius: 38, boss: true }
-  };
-
-  // --- ГРОМКИЙ И СТАБИЛЬНЫЙ WEB AUDIO API ---
-  let soundEnabled = true;
-  let audioCtx = null;
-  let masterGain = null;
-  let activeNodes = 0;
-
-  function ensureAudio() {
-    if (!soundEnabled) return false;
-    try {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AC();
-        const comp = audioCtx.createDynamicsCompressor();
-        comp.threshold.value = -12;
-        comp.knee.value = 18;
-        comp.ratio.value = 6;
-        comp.attack.value = 0.003;
-        comp.release.value = 0.15;
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 1.65;
-        masterGain.connect(comp);
-        comp.connect(audioCtx.destination);
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function playNoise(duration, filterFreq, filterType, gainVal) {
-    if (!ensureAudio() || activeNodes > 18) return;
-    activeNodes++;
-    const now = audioCtx.currentTime;
-    const bufSize = Math.floor(audioCtx.sampleRate * duration);
-    const buffer = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
-
-    const src = audioCtx.createBufferSource();
-    src.buffer = buffer;
-
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = filterType;
-    filter.frequency.setValueAtTime(filterFreq, now);
-
-    const g = audioCtx.createGain();
-    g.gain.setValueAtTime(gainVal, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-    src.connect(filter);
-    filter.connect(g);
-    g.connect(masterGain);
-
-    src.start(now);
-    src.stop(now + duration);
-    src.onended = () => { activeNodes = Math.max(0, activeNodes - 1); };
-  }
-
-  function playTone(type, f1, f2, duration, gainVal) {
-    if (!ensureAudio() || activeNodes > 18) return;
-    activeNodes++;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    osc.type = type;
-    osc.frequency.setValueAtTime(f1, now);
-    if (f2 !== f1) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), now + duration);
-
-    const g = audioCtx.createGain();
-    g.gain.setValueAtTime(gainVal, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-    osc.connect(g);
-    g.connect(masterGain);
-
-    osc.start(now);
-    osc.stop(now + duration);
-    osc.onended = () => { activeNodes = Math.max(0, activeNodes - 1); };
-  }
-
-  const SFX = {
-    bowDraw() {
-      playTone('triangle', 140, 290, 0.22, 0.35);
-    },
-    bowShoot() {
-      playTone('sawtooth', 680, 210, 0.14, 0.55);
-      playNoise(0.11, 2400, 'bandpass', 0.45);
-    },
-    bowHit() {
-      playTone('square', 220, 75, 0.09, 0.5);
-      playNoise(0.07, 1200, 'lowpass', 0.45);
-    },
-    swordSwing() {
-      playNoise(0.16, 1600, 'bandpass', 0.65);
-      playTone('sawtooth', 480, 140, 0.15, 0.45);
-    },
-    swordHit() {
-      playTone('square', 190, 55, 0.14, 0.75);
-      playTone('triangle', 520, 180, 0.11, 0.5);
-    },
-    swordBreak() {
-      playNoise(0.32, 850, 'lowpass', 0.85);
-      playTone('sawtooth', 160, 40, 0.3, 0.7);
-    },
-    mortarLoad() {
-      playTone('sine', 180, 95, 0.12, 0.5);
-      playTone('triangle', 420, 260, 0.08, 0.35);
-    },
-    mortarShoot() {
-      playTone('sawtooth', 160, 42, 0.28, 0.85);
-      playNoise(0.24, 520, 'lowpass', 0.8);
-    },
-    mortarExplode() {
-      playTone('sawtooth', 115, 28, 0.45, 0.95);
-      playNoise(0.42, 420, 'lowpass', 0.95);
-    }
-  };
-
-<script>
-(() => {
-  // === СОХРАНЕНИЕ ПРОГРЕССА МАГАЗИНА ===
   const SAVE_KEY = 'td_classic_save_v1';
   let saveData = { coins: 0, swordUnlocked: false, mortarUnlocked: false };
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw);
-      if (typeof parsed.coins === 'number') saveData.coins = parsed.coins;
-      if (typeof parsed.swordUnlocked === 'boolean') saveData.swordUnlocked = parsed.swordUnlocked;
-      if (typeof parsed.mortarUnlocked === 'boolean') saveData.mortarUnlocked = parsed.mortarUnlocked;
+      const p = JSON.parse(raw);
+      if (typeof p.coins === 'number') saveData.coins = p.coins;
+      if (typeof p.swordUnlocked === 'boolean') saveData.swordUnlocked = p.swordUnlocked;
+      if (typeof p.mortarUnlocked === 'boolean') saveData.mortarUnlocked = p.mortarUnlocked;
     }
   } catch (e) {}
+  const persistSave = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (e) {} };
 
-  function persistSave() {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (e) {}
-  }
-
-  // === КОНФИГУРАЦИИ БАШЕН ===
   const RANGE_UNIT = 24;
   const TOWERS = {
     bow: {
-      name: 'Лук',
-      slotKind: 'white',
+      name: 'Лук', slotKind: 'white',
       levels: [
         { name: 'Деревянный лук', cost: 150, damage: 5, cooldown: 3.0, range: 7, color: '#b45309', trim: '#78350f', glow: null },
         { name: 'Медный лук', cost: 200, damage: 10, cooldown: 3.0, range: 8, color: '#ea580c', trim: '#fdba74', glow: null },
@@ -646,8 +184,7 @@
       ]
     },
     sword: {
-      name: 'Меч',
-      slotKind: 'orange',
+      name: 'Меч', slotKind: 'orange',
       levels: [
         { name: 'Деревянный меч', cost: 200, hp: 20, damage: 10, cooldown: 5.0, range: 3.6, color: '#b45309', trim: '#78350f', glow: null },
         { name: 'Медный меч', cost: 300, hp: 45, damage: 20, cooldown: 4.0, range: 3.8, color: '#ea580c', trim: '#fdba74', glow: null },
@@ -658,8 +195,7 @@
       ]
     },
     mortar: {
-      name: 'Мортира',
-      slotKind: 'white',
+      name: 'Мортира', slotKind: 'white',
       levels: [
         { name: 'Деревянная мортира', cost: 350, damage: 10, cooldown: 5.0, range: 14, splash: 85, color: '#92400e', trim: '#78350f', glow: null },
         { name: 'Медная мортира', cost: 400, damage: 15, cooldown: 5.0, range: 14, splash: 90, color: '#ea580c', trim: '#fdba74', glow: null },
@@ -671,7 +207,6 @@
     }
   };
 
-  // === ХАРАКТЕРИСТИКИ ВРАГОВ ===
   const ENEMY_TYPES = {
     1: { level: 1, hp: 10, speed: 7, damage: 5, coins: 1, color: '#22c55e', dark: '#15803d', radius: 17 },
     2: { level: 2, hp: 20, speed: 5, damage: 10, coins: 2, color: '#eab308', dark: '#a16207', radius: 18 },
@@ -683,17 +218,93 @@
     boss2: { level: 8, hp: 155, speed: 5, damage: 60, coins: 25, color: '#dc2626', dark: '#450a0a', radius: 35, isBoss: true }
   };
 
-  // === ГЕНЕРАЦИЯ ВОЛН ===
+  const MAPS = {
+    easy: {
+      type: 'forest',
+      waypoints: [{x:95,y:500},{x:230,y:500},{x:230,y:250},{x:500,y:250},{x:500,y:780},{x:750,y:780},{x:750,y:480},{x:910,y:480}],
+      slots: [{id:1,x:156,y:419,kind:'white'},{id:2,x:236,y:501,kind:'orange'},{id:3,x:423,y:332,kind:'white'},{id:4,x:313,y:330,kind:'white'},{id:5,x:660,y:691,kind:'white'},{id:6,x:749,y:777,kind:'orange'},{id:7,x:579,y:685,kind:'white'},{id:8,x:826,y:567,kind:'white'},{id:9,x:503,y:255,kind:'orange'},{id:10,x:617,y:517,kind:'white'}],
+      theme: { bgFill:'#4d7c0f', bgPatch:'#3f6212', roadBorder:'#5c3a1e', roadFill:'#9c6b3b', roadDash:'#e7c99b', decorPrimary:'#15803d', decorSecondary:'#16a34a' }
+    },
+    medium: {
+      type: 'desert',
+      waypoints: [{x:99,y:690},{x:257,y:900},{x:628,y:896},{x:615,y:648},{x:349,y:350},{x:641,y:355},{x:647,y:240},{x:822,y:283}],
+      slots: [{id:1,x:307,y:786,kind:'white'},{id:2,x:270,y:905,kind:'orange'},{id:3,x:532,y:802,kind:'white'},{id:4,x:714,y:348,kind:'white'},{id:5,x:517,y:425,kind:'white'},{id:6,x:640,y:348,kind:'orange'},{id:7,x:525,y:690,kind:'white'},{id:8,x:424,y:790,kind:'white'},{id:9,x:619,y:649,kind:'orange'},{id:10,x:577,y:276,kind:'white'}],
+      theme: { bgFill:'#d6a85a', bgPatch:'#c59445', roadBorder:'#5c3a1e', roadFill:'#9c6b3b', roadDash:'#e7c99b', decorPrimary:'#15803d', decorSecondary:'#16a34a' }
+    }
+  };
+
+  let soundEnabled = true, audioCtx = null, masterGain = null, activeSounds = 0;
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -10; comp.knee.value = 18; comp.ratio.value = 6;
+        comp.attack.value = 0.003; comp.release.value = 0.15;
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 1.65;
+        masterGain.connect(comp);
+        comp.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function playNoise(dur, freq, type, vol) {
+    const c = ensureAudio();
+    if (!c || activeSounds > 14) return;
+    activeSounds++;
+    try {
+      const now = c.currentTime, len = Math.max(1, Math.floor(c.sampleRate * dur));
+      const buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const src = c.createBufferSource(); src.buffer = buf;
+      const flt = c.createBiquadFilter(); flt.type = type; flt.frequency.setValueAtTime(freq, now);
+      const g = c.createGain(); g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(flt); flt.connect(g); g.connect(masterGain);
+      src.start(now); src.stop(now + dur);
+      src.onended = () => { activeSounds = Math.max(0, activeSounds - 1); src.disconnect(); flt.disconnect(); g.disconnect(); };
+    } catch (e) { activeSounds = Math.max(0, activeSounds - 1); }
+  }
+
+  function playTone(type, f1, f2, dur, vol) {
+    const c = ensureAudio();
+    if (!c || activeSounds > 14) return;
+    activeSounds++;
+    try {
+      const now = c.currentTime, osc = c.createOscillator();
+      osc.type = type; osc.frequency.setValueAtTime(f1, now);
+      if (f2 !== f1) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), now + dur);
+      const g = c.createGain(); g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(g); g.connect(masterGain);
+      osc.start(now); osc.stop(now + dur);
+      osc.onended = () => { activeSounds = Math.max(0, activeSounds - 1); osc.disconnect(); g.disconnect(); };
+    } catch (e) { activeSounds = Math.max(0, activeSounds - 1); }
+  }
+
+  const SFX = {
+    bowDraw: () => playTone('triangle', 150, 290, 0.22, 0.35),
+    bowShoot: () => { playTone('sawtooth', 720, 210, 0.14, 0.55); playNoise(0.11, 2400, 'bandpass', 0.5); },
+    bowHit: () => { playTone('square', 220, 85, 0.09, 0.45); playNoise(0.07, 1300, 'lowpass', 0.45); },
+    swordSwing: () => { playNoise(0.16, 1700, 'bandpass', 0.7); playTone('sawtooth', 480, 140, 0.15, 0.55); },
+    swordHit: () => { playTone('square', 190, 60, 0.14, 0.75); playTone('triangle', 520, 180, 0.12, 0.6); },
+    swordBreak: () => { playNoise(0.32, 900, 'lowpass', 0.85); playTone('sawtooth', 160, 42, 0.3, 0.75); },
+    mortarLoad: () => { playTone('sine', 180, 95, 0.12, 0.45); playTone('triangle', 340, 220, 0.08, 0.35); },
+    mortarShoot: () => { playTone('sawtooth', 170, 45, 0.28, 0.85); playNoise(0.24, 520, 'lowpass', 0.85); },
+    mortarExplode: () => { playTone('sawtooth', 120, 28, 0.45, 0.95); playNoise(0.42, 420, 'lowpass', 0.95); }
+  };
+
   function buildWaves(mode) {
-    const total = mode === 'easy' ? 15 : 20;
-    const waves = [];
+    const total = mode === 'easy' ? 15 : 20, waves = [];
     for (let w = 1; w <= total; w++) {
       const list = [];
-      if (mode === 'easy' && w === 15) {
-        list.push(5, 6, 5, 6, 'boss1');
-      } else if (mode === 'medium' && w === 20) {
-        list.push(5, 6, 6, 5, 6, 'boss2');
-      } else {
+      if (mode === 'easy' && w === 15) list.push(5, 6, 5, 6, 'boss1');
+      else if (mode === 'medium' && w === 20) list.push(5, 6, 6, 5, 6, 'boss2');
+      else {
         const count = 4 + Math.floor(w * 1.15);
         for (let i = 0; i < count; i++) {
           if (w <= 2) list.push(1);
@@ -709,58 +320,231 @@
     }
     return waves;
   }
+  const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d');
+  const menuCanvas = document.getElementById('menuCanvas'), mctx = menuCanvas.getContext('2d');
 
-  // === ВШИТЫЕ КАРТЫ ПОЛЬЗОВАТЕЛЯ ===
-  const MAPS = {
-    easy: {
-      type: 'forest',
-      waypoints: [
-        { x: 95, y: 500 }, { x: 230, y: 500 }, { x: 230, y: 250 }, { x: 500, y: 250 },
-        { x: 500, y: 780 }, { x: 750, y: 780 }, { x: 750, y: 480 }, { x: 910, y: 480 }
-      ],
-      slots: [
-        { id: 1, x: 156, y: 419, kind: 'white' },
-        { id: 2, x: 236, y: 501, kind: 'orange' },
-        { id: 3, x: 423, y: 332, kind: 'white' },
-        { id: 4, x: 313, y: 330, kind: 'white' },
-        { id: 5, x: 660, y: 691, kind: 'white' },
-        { id: 6, x: 749, y: 777, kind: 'orange' },
-        { id: 7, x: 579, y: 685, kind: 'white' },
-        { id: 8, x: 826, y: 567, kind: 'white' },
-        { id: 9, x: 503, y: 255, kind: 'orange' },
-        { id: 10, x: 617, y: 517, kind: 'white' }
-      ],
-      theme: {
-        bgFill: '#4d7c0f', bgPatch: '#3f6212', roadBorder: '#5c3a1e',
-        roadFill: '#9c6b3b', roadDash: '#e7c99b', decorPrimary: '#15803d', decorSecondary: '#16a34a'
-      }
-    },
-    medium: {
-      type: 'desert',
-      waypoints: [
-        { x: 99, y: 690 }, { x: 257, y: 900 }, { x: 628, y: 896 }, { x: 615, y: 648 },
-        { x: 349, y: 350 }, { x: 641, y: 355 }, { x: 647, y: 240 }, { x: 822, y: 283 }
-      ],
-      slots: [
-        { id: 1, x: 307, y: 786, kind: 'white' },
-        { id: 2, x: 270, y: 905, kind: 'orange' },
-        { id: 3, x: 532, y: 802, kind: 'white' },
-        { id: 4, x: 714, y: 348, kind: 'white' },
-        { id: 5, x: 517, y: 425, kind: 'white' },
-        { id: 6, x: 640, y: 348, kind: 'orange' },
-        { id: 7, x: 525, y: 690, kind: 'white' },
-        { id: 8, x: 424, y: 790, kind: 'white' },
-        { id: 9, x: 619, y: 649, kind: 'orange' },
-        { id: 10, x: 577, y: 276, kind: 'white' }
-      ],
-      theme: {
-        bgFill: '#d6a85a', bgPatch: '#c59445', roadBorder: '#5c3a1e',
-        roadFill: '#9c6b3b', roadDash: '#e7c99b', decorPrimary: '#15803d', decorSecondary: '#16a34a'
-      }
-    }
+  let state = {
+    screen: 'menu', mode: 'easy', mapData: null, gold: 300, castleHp: 100, maxCastleHp: 100,
+    waveIndex: 0, waves: [], spawnQueue: [], spawnTimer: 0, paused: false, ended: false,
+    selectedSlotId: null, towers: [], enemies: [], projectiles: [], slashes: [], particles: [], decor: []
   };
 
-  // === ОТРИСОВКА КАРТЫ, ПОРТАЛА И ЗАМКА ===
+  const dist = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
+  function distToSegment(px, py, x1, y1, x2, y2) {
+    const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+    if (l2 === 0) return dist(px, py, x1, y1);
+    const t = Math.max(0, Math.min(1, ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2));
+    return dist(px, py, x1 + t * (x2 - x1), y1 + t * (y2 - y1));
+  }
+
+  function addParticles(x, y, color, count, speed = 150, size = 4) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2, spd = (0.3 + Math.random() * 0.7) * speed;
+      state.particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, color, size: size * (0.6 + Math.random() * 0.7), life: 0.3 + Math.random() * 0.25, maxLife: 0.55 });
+    }
+  }
+
+  function generateDecor(mapData) {
+    const items = [], pts = mapData.waypoints, slots = mapData.slots;
+    let seed = mapData.type === 'forest' ? 1337 : 4242;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < 42; i++) {
+      const x = 45 + rand() * 910, y = 75 + rand() * 880;
+      let ok = true;
+      for (let j = 0; j < pts.length - 1; j++) if (distToSegment(x, y, pts[j].x, pts[j].y, pts[j+1].x, pts[j+1].y) < 68) ok = false;
+      for (const s of slots) if (dist(x, y, s.x, s.y) < 58) ok = false;
+      if (dist(x, y, pts[0].x, pts[0].y) < 85 || dist(x, y, pts[pts.length-1].x, pts[pts.length-1].y) < 95) ok = false;
+      if (ok) items.push({ x, y, kind: rand() > 0.35 ? 'plant' : 'rock', scale: 0.75 + rand() * 0.55 });
+    }
+    return items;
+  }
+
+  function updateHud() {
+    document.getElementById('hud-gold').textContent = state.gold;
+    document.getElementById('hud-wave').textContent = Math.min(state.waveIndex + 1, state.waves.length);
+    document.getElementById('hud-max-wave').textContent = state.waves.length;
+    document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+    document.getElementById('btn-pause').textContent = state.paused ? '▶' : '⏸';
+  }
+
+  function startMode(mode) {
+    ensureAudio();
+    const mapCfg = MAPS[mode];
+    state = {
+      screen: 'game', mode, mapData: mapCfg, gold: mode === 'easy' ? 300 : 500,
+      castleHp: 100, maxCastleHp: 100, waveIndex: 0, waves: buildWaves(mode),
+      spawnQueue: [], spawnTimer: 0.8, paused: false, ended: false, selectedSlotId: null,
+      towers: [], enemies: [], projectiles: [], slashes: [], particles: [], decor: generateDecor(mapCfg)
+    };
+    state.spawnQueue = [...state.waves[0]];
+    ['menu-screen','mode-screen','shop-screen','overlay-screen','tower-popup'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById('hud').classList.remove('hidden');
+    updateHud();
+  }
+
+  function spawnEnemy(typeKey) {
+    const def = ENEMY_TYPES[typeKey], p0 = state.mapData.waypoints[0];
+    state.enemies.push({
+      typeKey, level: def.level, hp: def.hp, maxHp: def.hp, speedPx: def.speed * 13,
+      damage: def.damage, coins: def.coins, color: def.color, dark: def.dark, radius: def.radius,
+      isBoss: !!def.isBoss, x: p0.x, y: p0.y, segIndex: 0, totalDist: 0, attackTimer: 0.4, animPhase: Math.random() * 6.28
+    });
+  }
+
+  function pushEnemyBack(e, pushPx) {
+    const pts = state.mapData.waypoints;
+    let rem = pushPx;
+    while (rem > 0 && e.segIndex >= 0) {
+      const p0 = pts[e.segIndex], dx = e.x - p0.x, dy = e.y - p0.y, d = Math.hypot(dx, dy);
+      if (d >= rem) {
+        const r = (d - rem) / (d || 1); e.x = p0.x + dx * r; e.y = p0.y + dy * r;
+        e.totalDist = Math.max(0, e.totalDist - rem); rem = 0;
+      } else {
+        rem -= d; e.totalDist = Math.max(0, e.totalDist - d); e.x = p0.x; e.y = p0.y;
+        if (e.segIndex > 0) e.segIndex--; else rem = 0;
+      }
+    }
+  }
+
+  function damageEnemy(e, amt) {
+    if (e.hp <= 0) return;
+    e.hp -= amt;
+    if (e.hp <= 0) {
+      e.hp = 0; state.gold += 10; saveData.coins += e.coins; persistSave();
+      addParticles(e.x, e.y, e.color, e.isBoss ? 28 : 14, e.isBoss ? 220 : 150, e.isBoss ? 6 : 4);
+      updateHud(); if (state.selectedSlotId !== null) renderPopup();
+    }
+  }
+
+  function findFirstTarget(x, y, rangePx) {
+    let best = null, bestDist = -1;
+    for (const e of state.enemies) {
+      if (e.hp > 0 && dist(x, y, e.x, e.y) <= rangePx + e.radius * 0.4 && e.totalDist > bestDist) {
+        bestDist = e.totalDist; best = e;
+      }
+    }
+    return best;
+  }
+  function updateGame(dt) {
+    if (state.screen !== 'game' || state.paused || state.ended) return;
+    if (state.spawnQueue.length > 0) {
+      state.spawnTimer -= dt;
+      if (state.spawnTimer <= 0) { spawnEnemy(state.spawnQueue.shift()); state.spawnTimer = 2.5; }
+    } else if (state.enemies.length === 0) {
+      if (state.waveIndex + 1 >= state.waves.length) {
+        state.ended = true;
+        const winCoins = state.mode === 'easy' ? 100 : 200;
+        saveData.coins += winCoins; persistSave();
+        showEndOverlay(true, `Вы отразили все ${state.waves.length} волн и получили +${winCoins} монет!`);
+        return;
+      } else {
+        state.waveIndex++; state.gold += 50; saveData.coins += 10; persistSave();
+        state.spawnQueue = [...state.waves[state.waveIndex]]; state.spawnTimer = 1.5;
+        updateHud(); if (state.selectedSlotId !== null) renderPopup();
+      }
+    }
+
+    const pts = state.mapData.waypoints;
+    for (let i = state.enemies.length - 1; i >= 0; i--) {
+      const e = state.enemies[i];
+      if (e.hp <= 0) { state.enemies.splice(i, 1); continue; }
+      e.animPhase += dt * (e.speedPx * 0.08);
+      const sword = state.towers.find(t => t.type === 'sword' && t.hp > 0 && dist(e.x, e.y, t.x, t.y) <= 44 + e.radius * 0.5);
+      if (sword) {
+        e.attackTimer -= dt;
+        if (e.attackTimer <= 0) {
+          e.attackTimer = 1.2; sword.hp -= e.damage;
+          addParticles(sword.x, sword.y, '#ef4444', 8, 120, 3.5); SFX.swordHit();
+          if (sword.hp <= 0) {
+            SFX.swordBreak(); addParticles(sword.x, sword.y, '#f97316', 22, 180, 5);
+            const sId = sword.slotId; state.towers = state.towers.filter(tw => tw !== sword);
+            if (state.selectedSlotId === sId) closePopup();
+          } else if (state.selectedSlotId === sword.slotId) renderPopup();
+        }
+      } else {
+        let moveLeft = e.speedPx * dt;
+        while (moveLeft > 0 && e.segIndex < pts.length - 1) {
+          const tp = pts[e.segIndex + 1], dx = tp.x - e.x, dy = tp.y - e.y, d = Math.hypot(dx, dy);
+          if (d <= moveLeft) { e.x = tp.x; e.y = tp.y; e.totalDist += d; moveLeft -= d; e.segIndex++; }
+          else { e.x += (dx / d) * moveLeft; e.y += (dy / d) * moveLeft; e.totalDist += moveLeft; moveLeft = 0; }
+        }
+        if (e.segIndex >= pts.length - 1) {
+          state.castleHp = Math.max(0, state.castleHp - e.damage);
+          addParticles(e.x, e.y, '#ef4444', 18, 170, 5); state.enemies.splice(i, 1);
+          if (state.castleHp <= 0) { state.ended = true; showEndOverlay(false, 'Враги разрушили ваш замок!'); return; }
+        }
+      }
+    }
+
+    for (const t of state.towers) {
+      const cfg = TOWERS[t.type].levels[t.level - 1], rangePx = cfg.range * RANGE_UNIT;
+      if (t.stringVib > 0) t.stringVib = Math.max(0, t.stringVib - dt * 2.4);
+      if (t.recoil > 0) t.recoil = Math.max(0, t.recoil - dt * 3.5);
+      if (t.swingAnim > 0) t.swingAnim = Math.max(0, t.swingAnim - dt * 4.5);
+      const target = findFirstTarget(t.x, t.y, rangePx);
+      if (target) t.angle = Math.atan2(target.y - t.y, target.x - t.x);
+      if (t.timer > 0) {
+        t.timer -= dt;
+        if (t.type === 'mortar') {
+          const r = 1 - Math.max(0, t.timer / cfg.cooldown);
+          if (r > 0.35 && r < 0.7) { t.loadAnim = (r - 0.35) / 0.35; if (!t.loadSoundPlayed) { t.loadSoundPlayed = true; SFX.mortarLoad(); } }
+          else t.loadAnim = 0;
+        }
+      }
+      if (t.type === 'bow') {
+        if (target && t.timer <= 0.65 && t.timer > 0) {
+          if (!t.drawSoundPlayed) { t.drawSoundPlayed = true; SFX.bowDraw(); }
+          t.drawPull = Math.min(1, (0.65 - t.timer) / 0.65);
+        } else if (t.timer > 0.65 || !target) t.drawPull = Math.max(0, t.drawPull - dt * 4);
+      }
+      if (target && t.timer <= 0) {
+        t.timer = cfg.cooldown; t.drawSoundPlayed = false; t.loadSoundPlayed = false;
+        if (t.type === 'bow') {
+          t.drawPull = 0; t.stringVib = 1.0; SFX.bowShoot();
+          state.projectiles.push({ kind: 'arrow', x: t.x, y: t.y, tx: target.x, ty: target.y, target, speed: 560, damage: cfg.damage, color: cfg.color, trim: cfg.trim, angle: t.angle });
+        } else if (t.type === 'mortar') {
+          t.recoil = 1.0; t.loadAnim = 0; SFX.mortarShoot();
+          addParticles(t.x + Math.cos(t.angle) * 18, t.y + Math.sin(t.angle) * 18, '#fb923c', 12, 140, 5);
+          state.projectiles.push({ kind: 'shell', sx: t.x, sy: t.y, x: t.x, y: t.y, tx: target.x, ty: target.y, progress: 0, duration: 0.62, damage: cfg.damage, splash: cfg.splash });
+        } else if (t.type === 'sword') {
+          t.swingAnim = 1.0; SFX.swordSwing(); SFX.swordHit();
+          state.slashes.push({ x: t.x, y: t.y, angle: t.angle, radius: rangePx, trim: cfg.trim, life: 0.24, maxLife: 0.24 });
+          damageEnemy(target, cfg.damage);
+          if (target.hp > 0) pushEnemyBack(target, 55);
+          addParticles(target.x, target.y, cfg.trim, 12, 150, 4);
+        }
+      }
+    }
+
+    for (let i = state.projectiles.length - 1; i >= 0; i--) {
+      const p = state.projectiles[i];
+      if (p.kind === 'arrow') {
+        if (p.target && p.target.hp > 0) { p.tx = p.target.x; p.ty = p.target.y; }
+        const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy); p.angle = Math.atan2(dy, dx);
+        if (d <= p.speed * dt + 10) {
+          SFX.bowHit(); if (p.target && p.target.hp > 0) damageEnemy(p.target, p.damage);
+          addParticles(p.tx, p.ty, p.trim, 8, 120, 3); state.projectiles.splice(i, 1);
+        } else { p.x += (dx / d) * p.speed * dt; p.y += (dy / d) * p.speed * dt; }
+      } else {
+        p.progress += dt / p.duration;
+        const tv = Math.min(1, p.progress);
+        p.x = p.sx + (p.tx - p.sx) * tv; p.y = p.sy + (p.ty - p.sy) * tv - Math.sin(tv * Math.PI) * 115;
+        if (Math.random() < 0.6) addParticles(p.x, p.y, '#94a3b8', 1, 30, 3.5);
+        if (p.progress >= 1) {
+          SFX.mortarExplode();
+          addParticles(p.tx, p.ty, '#f97316', 24, 210, 6); addParticles(p.tx, p.ty, '#fde047', 14, 160, 4.5);
+          state.slashes.push({ kind: 'explosion', x: p.tx, y: p.ty, radius: p.splash, life: 0.32, maxLife: 0.32 });
+          for (const e of state.enemies) if (e.hp > 0 && dist(p.tx, p.ty, e.x, e.y) <= p.splash + e.radius * 0.5) damageEnemy(e, p.damage);
+          state.projectiles.splice(i, 1);
+        }
+      }
+    }
+    for (let i = state.slashes.length - 1; i >= 0; i--) { state.slashes[i].life -= dt; if (state.slashes[i].life <= 0) state.slashes.splice(i, 1); }
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const pt = state.particles[i]; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vx *= 0.92; pt.vy *= 0.92; pt.life -= dt;
+      if (pt.life <= 0) state.particles.splice(i, 1);
+    }
+  }
   function drawMapAndDecor() {
     const md = state.mapData, th = md.theme;
     ctx.fillStyle = th.bgFill;
@@ -980,7 +764,6 @@
       ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
   }
-  // === ВСПЛЫВАЮЩЕЕ МЕНЮ БАШЕН И КЛИКИ ПО СЛОТАМ ===
   function closePopup() {
     state.selectedSlotId = null;
     document.getElementById('tower-popup').classList.add('hidden');
@@ -1169,7 +952,6 @@
       ov.classList.add('hidden');
     }
   };
-  // === НОВОГОДНЕЕ МЕНЮ И ГЛАВНЫЙ ЦИКЛ ===
   const snowflakes = Array.from({ length: 70 }, () => ({
     x: Math.random() * 1000, y: Math.random() * 1000, r: 2 + Math.random() * 4, sp: 35 + Math.random() * 65
   }));
