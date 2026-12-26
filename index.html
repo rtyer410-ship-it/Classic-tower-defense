@@ -42,6 +42,8 @@
     touch-action: manipulation;
   }
   .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.4); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
   .btn-play { background: linear-gradient(180deg, #22c55e, #15803d); }
   .btn-shop { background: linear-gradient(180deg, #f59e0b, #b45309); }
   .btn-inv { background: linear-gradient(180deg, #6366f1, #4338ca); }
@@ -86,10 +88,7 @@
     padding: 6px 24px; font-size: clamp(18px, 3vw, 24px); font-weight: 900;
     color: #fef08a; letter-spacing: 2px; box-shadow: 0 5px 14px rgba(0,0,0,0.7);
   }
-  .sign-event {
-    background: linear-gradient(180deg, #b91c1c, #7f1d1d);
-    border-color: #bae6fd; color: #ffffff;
-  }
+  .sign-event { background: linear-gradient(180deg, #b91c1c, #7f1d1d); border-color: #bae6fd; color: #ffffff; }
   .coins-badge {
     margin: 6px 0; background: #1e293b; border: 2px solid #f59e0b;
     color: #fde047; font-weight: 800; padding: 4px 12px; border-radius: 999px; font-size: 13px;
@@ -103,23 +102,17 @@
   }
   .tab-label { font-size: 14px; font-weight: 800; color: #f8fafc; min-width: 110px; text-align: center; }
   .shop-list { display: flex; flex-direction: column; gap: 7px; width: min(440px, 95%); }
-  .shop-item {
+  .shop-card {
     background: #1e293b; border: 2px solid #334155; border-radius: 11px;
     padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .shop-item-left { flex: 1; min-width: 0; }
-  .shop-item-title { font-size: 13.5px; font-weight: 800; color: #f8fafc; }
-  .shop-item-desc { font-size: 10.5px; color: #94a3b8; line-height: 1.25; margin-top: 2px; }
-  .item-icon {
-    width: 44px; height: 44px; border-radius: 50%; background: #0f172a;
-    border: 2px solid #64748b; display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .shop-buy-btn {
-    padding: 6px 10px; font-size: 11.5px; border-radius: 8px;
-    background: linear-gradient(180deg, #f59e0b, #d97706); white-space: nowrap;
-  }
-  .shop-buy-btn.owned { background: #16a34a; cursor: default; }
+  .tower-preview { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background: #0f172a; border: 1.5px solid #475569; }
+  .shop-info { flex: 1; min-width: 0; }
+  .shop-name { font-size: 13.5px; font-weight: 800; color: #f8fafc; }
+  .shop-meta { font-size: 10.5px; color: #94a3b8; line-height: 1.25; margin-top: 2px; }
+  .btn-buy { background: linear-gradient(180deg, #f59e0b, #d97706); padding: 7px 10px; font-size: 11.5px; border-radius: 8px; white-space: nowrap; }
+  .btn-owned { background: #16a34a; padding: 7px 10px; font-size: 11.5px; border-radius: 8px; white-space: nowrap; cursor: default; }
+  .btn-disabled { background: #334155; color: #94a3b8; padding: 7px 10px; font-size: 11.5px; border-radius: 8px; white-space: nowrap; }
   .inv-top {
     display: flex; width: min(460px, 96%); border-bottom: 2px solid #334155;
     padding-bottom: 10px; margin-bottom: 10px;
@@ -127,19 +120,19 @@
   .inv-col { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 6px; }
   .inv-col:first-child { border-right: 2px solid #334155; }
   .inv-col-title { font-size: 12px; font-weight: 800; color: #cbd5e1; margin-bottom: 7px; text-align: center; }
-  .inv-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .inv-card {
+  .inv-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .inv-tile {
     display: flex; flex-direction: column; align-items: center; cursor: pointer;
-    padding: 4px; border-radius: 10px; border: 2px solid transparent; touch-action: manipulation;
+    padding: 4px; border-radius: 10px; border: 2px solid #334155; background: #1e293b; touch-action: manipulation;
   }
-  .inv-card.equipped { border-color: #22c55e; background: rgba(34, 197, 94, 0.14); }
-  .inv-card span { font-size: 10.5px; font-weight: 700; margin-top: 3px; color: #f8fafc; text-align: center; }
+  .inv-tile.equipped { border-color: #22c55e; background: rgba(34, 197, 94, 0.16); }
+  .inv-tile-name { font-size: 10px; font-weight: 700; margin-top: 2px; color: #f8fafc; text-align: center; }
   .inv-bottom { display: flex; width: min(460px, 96%); }
-  .equip-slots { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .equip-slots { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
   .equip-slot {
-    width: 48px; height: 48px; border-radius: 50%; background: #1e293b;
-    border: 2px dashed #64748b; display: flex; align-items: center; justify-content: center;
-    font-size: 18px; font-weight: 900; color: #64748b; cursor: pointer; touch-action: manipulation;
+    width: 58px; height: 64px; border-radius: 11px; background: #1e293b;
+    border: 2px dashed #64748b; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: manipulation; padding: 2px;
   }
   .equip-slot.filled { border-style: solid; border-color: #38bdf8; background: #0f172a; }
   #hud {
@@ -160,28 +153,16 @@
   .hud-icon-btn { width: 29px; height: 29px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; }
   #tower-popup {
     position: absolute; background: rgba(15, 23, 42, 0.96); border: 2px solid #64748b;
-    border-radius: 11px; padding: 6px 8px; width: 174px; z-index: 8;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.8); font-size: 11px;
+    border-radius: 11px; padding: 7px 8px; width: 176px; z-index: 8;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.85); display: flex; flex-direction: column; gap: 5px;
   }
-  .pop-header {
+  .popup-btn {
+    width: 100%; border: 1.5px solid #475569; border-radius: 8px; padding: 6px 8px;
+    background: #1e293b; color: #fff; font-size: 11.5px; font-weight: 800;
     display: flex; justify-content: space-between; align-items: center;
-    font-weight: 800; font-size: 11.5px; color: #f8fafc; margin-bottom: 4px;
-    border-bottom: 1px solid #334155; padding-bottom: 3px;
+    cursor: pointer; touch-action: manipulation;
   }
-  .pop-close { background: none; border: none; color: #94a3b8; font-size: 13px; font-weight: 900; cursor: pointer; padding: 0 3px; }
-  .pop-stats { color: #cbd5e1; line-height: 1.3; margin-bottom: 5px; font-size: 10.5px; }
-  .pop-stats span { color: #4ade80; font-weight: 700; }
-  .pop-actions { display: flex; flex-direction: column; gap: 4px; }
-  .pop-btn {
-    border: none; border-radius: 7px; padding: 5px 7px; font-size: 10.5px; font-weight: 800;
-    color: #fff; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center;
-    touch-action: manipulation;
-  }
-  .pop-btn-build { background: #16a34a; }
-  .pop-btn-upgrade { background: #2563eb; }
-  .pop-btn-sell { background: #dc2626; }
-  .pop-btn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
-  .pop-hint { color: #fbbf24; font-size: 10px; text-align: center; padding: 3px 0; }
+  .popup-btn:disabled { opacity: 0.48; cursor: not-allowed; }
   #overlay-screen { background: rgba(9, 13, 22, 0.86); z-index: 12; }
   .overlay-box { background: #1e293b; border: 2px solid #475569; border-radius: 16px; padding: 20px 22px; text-align: center; width: min(310px, 86%); }
   .overlay-box h2 { font-size: 24px; margin-bottom: 8px; }
@@ -208,7 +189,7 @@
     <div class="modes-grid">
       <div class="mode-card mode-easy"><h3 style="color:#4ade80;">Лёгкий</h3><p>15 волн<br>Старт: 300 зол.<br>Лесная карта</p><button class="btn btn-play mode-btn" data-mode="easy">Начать</button></div>
       <div class="mode-card mode-medium"><h3 style="color:#fb923c;">Средний</h3><p>20 волн<br>Старт: 500 зол.<br>Пустынная карта</p><button class="btn btn-shop mode-btn" data-mode="medium">Начать</button></div>
-      <div class="mode-card mode-hard"><h3 style="color:#f87171;">Сложный</h3><p>20 волн<br>Старт: 650 зол.<br>Вулканическая</p><button class="btn pop-btn-sell mode-btn" data-mode="hard">Начать</button></div>
+      <div class="mode-card mode-hard"><h3 style="color:#f87171;">Сложный</h3><p>20 волн<br>Старт: 650 зол.<br>Вулканическая</p><button class="btn" style="background:#dc2626;" data-mode="hard">Начать</button></div>
       <div class="mode-card mode-event"><h3 style="color:#38bdf8;">Ивент</h3><p>20 волн (x1.5)<br>Старт: 750 зол.<br>Снежная карта</p><button class="btn btn-event mode-btn" data-mode="event_ny">Начать</button></div>
     </div>
   </div>
@@ -557,7 +538,6 @@
     }
     return waves;
   }
-
   const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d');
   const menuCanvas = document.getElementById('menuCanvas'), mctx = menuCanvas.getContext('2d');
 
@@ -673,10 +653,7 @@
   function damageEnemy(e, amt, slowPct = 0) {
     if (e.hp <= 0) return;
     e.hp -= amt;
-    if (slowPct > 0) {
-      e.slowPct = Math.max(e.slowPct, slowPct);
-      e.slowTimer = 2.6;
-    }
+    if (slowPct > 0) { e.slowPct = Math.max(e.slowPct, slowPct); e.slowTimer = 2.6; }
     addFloater(e.x + (Math.random() - 0.5) * 14, e.y - e.radius - 8, `-${amt}`, slowPct > 0 ? '#7dd3fc' : '#fde047');
     if (e.hp <= 0) {
       e.hp = 0; state.gold += 20; saveData.coins += e.coins; persistSave();
@@ -701,9 +678,7 @@
     if (state.mode === 'event_ny') {
       const snowGain = isWin ? 150 : 50;
       saveData.snowflakes += snowGain; persistSave();
-      showEndOverlay(isWin, isWin
-        ? `Вы защитили домик и получили +${snowGain} ❄ снежинок!`
-        : `Домик разрушен, но вы получили +${snowGain} ❄ снежинок!`);
+      showEndOverlay(isWin, isWin ? `Победа! Вы получили +${snowGain} ❄ снежинок!` : `Домик разрушен, но вы получили +${snowGain} ❄ снежинок!`);
     } else if (isWin) {
       const winCoins = state.mode === 'easy' ? 100 : state.mode === 'medium' ? 200 : 300;
       saveData.coins += winCoins; persistSave();
@@ -712,20 +687,16 @@
       showEndOverlay(false, 'Враги разрушили ваш замок!');
     }
   }
-
   function updateGame(dt) {
     if (state.screen !== 'game' || state.paused || state.ended) return;
     if (state.spawnQueue.length > 0) {
       state.spawnTimer -= dt;
       if (state.spawnTimer <= 0) { spawnEnemy(state.spawnQueue.shift()); state.spawnTimer = 2.5; }
     } else if (state.enemies.length === 0) {
-      if (state.waveIndex + 1 >= state.waves.length) {
-        handleEndBattle(true); return;
-      } else {
-        state.waveIndex++; state.gold += 50; saveData.coins += 10; persistSave();
-        state.spawnQueue = [...state.waves[state.waveIndex]]; state.spawnTimer = 1.5;
-        updateHud(); if (state.selectedSlotId !== null) renderPopup();
-      }
+      if (state.waveIndex + 1 >= state.waves.length) { handleEndBattle(true); return; }
+      state.waveIndex++; state.gold += 50; saveData.coins += 10; persistSave();
+      state.spawnQueue = [...state.waves[state.waveIndex]]; state.spawnTimer = 1.5;
+      updateHud(); if (state.selectedSlotId !== null) renderPopup();
     }
 
     for (let i = state.enemies.length - 1; i >= 0; i--) {
@@ -746,11 +717,8 @@
               const bonus = Math.floor(5 + Math.random() * 246);
               state.gold += bonus; SFX.giftDrop();
               addParticles(blocker.x, blocker.y, '#fde047', 26, 200, 5.5);
-              addFloater(blocker.x, blocker.y - 22, `+${bonus}💰!`, '#fde047');
-              updateHud();
-            } else {
-              addParticles(blocker.x, blocker.y, '#f97316', 22, 180, 5);
-            }
+              addFloater(blocker.x, blocker.y - 22, `+${bonus}💰!`, '#fde047'); updateHud();
+            } else addParticles(blocker.x, blocker.y, '#f97316', 22, 180, 5);
             const sId = blocker.slotId; state.towers = state.towers.filter(tw => tw !== blocker);
             if (state.selectedSlotId === sId) closePopup();
           } else if (state.selectedSlotId === blocker.slotId) renderPopup();
@@ -770,21 +738,19 @@
         }
       }
     }
+
     for (const t of state.towers) {
       if (t.type === 'gifts') continue;
       const cfg = TOWERS[t.type].levels[t.level - 1], rangePx = cfg.range * RANGE_UNIT;
       if (t.stringVib > 0) t.stringVib = Math.max(0, t.stringVib - dt * 2.4);
       if (t.recoil > 0) t.recoil = Math.max(0, t.recoil - dt * 4.5);
       if (t.swingAnim > 0) t.swingAnim = Math.max(0, t.swingAnim - dt * 4.5);
-
       const target = findFirstTarget(t.x, t.y, rangePx);
       if (target) t.angle = Math.atan2(target.y - t.y, target.x - t.x);
-
       if (t.type === 'sword') {
         const nearEnemy = findFirstTarget(t.x, t.y, rangePx * 1.45);
         t.windup = nearEnemy ? Math.min(1, (t.windup || 0) + dt * 3.5) : Math.max(0, (t.windup || 0) - dt * 3.5);
       }
-
       if (t.timer > 0) {
         t.timer -= dt;
         if (t.type === 'mortar') {
@@ -799,42 +765,32 @@
           t.drawPull = Math.min(1, (0.65 - t.timer) / 0.65);
         } else if (t.timer > 0.65 || !target) t.drawPull = Math.max(0, t.drawPull - dt * 4);
       }
-
       if (target && t.timer <= 0) {
         t.timer = cfg.cooldown; t.drawSoundPlayed = false; t.loadSoundPlayed = false;
         const mx = t.x + Math.cos(t.angle) * 20, my = t.y + Math.sin(t.angle) * 20;
-
         if (t.type === 'bow') {
           t.drawPull = 0; t.stringVib = 1.0; SFX.bowShoot();
           state.projectiles.push({ kind: 'arrow', x: mx, y: my, tx: target.x, ty: target.y, target, speed: 580, damage: cfg.damage, color: cfg.color, light: cfg.light, angle: t.angle });
         } else if (t.type === 'mortar') {
-          t.recoil = 1.0; t.loadAnim = 0; SFX.mortarShoot();
-          addParticles(mx, my, '#fb923c', 12, 140, 5);
+          t.recoil = 1.0; t.loadAnim = 0; SFX.mortarShoot(); addParticles(mx, my, '#fb923c', 12, 140, 5);
           state.projectiles.push({ kind: 'shell', sx: mx, sy: my, x: mx, y: my, tx: target.x, ty: target.y, progress: 0, duration: 0.62, damage: cfg.damage, splash: cfg.splash, color: cfg.color, light: cfg.light });
         } else if (t.type === 'gatling') {
-          t.recoil = 1.0; t.barrelFlip = !t.barrelFlip; SFX.gatlingShoot();
-          addParticles(mx, my, '#fde047', 5, 110, 3);
-          const sx = t.x - Math.sin(t.angle) * 10, sy = t.y + Math.cos(t.angle) * 10;
-          addParticles(sx, sy, '#facc15', 1, 75, 2.5);
+          t.recoil = 1.0; t.barrelFlip = !t.barrelFlip; SFX.gatlingShoot(); addParticles(mx, my, '#fde047', 5, 110, 3);
+          addParticles(t.x - Math.sin(t.angle) * 10, t.y + Math.cos(t.angle) * 10, '#facc15', 1, 75, 2.5);
           state.projectiles.push({ kind: 'bullet', x: mx, y: my, tx: target.x, ty: target.y, target, speed: 820, damage: cfg.damage, color: cfg.color, light: cfg.light, angle: t.angle });
         } else if (t.type === 'sword') {
           t.swingAnim = 1.0; SFX.swordSwing(); SFX.swordHit();
           state.slashes.push({ x: t.x, y: t.y, angle: t.angle, radius: rangePx, light: cfg.light, life: 0.25, maxLife: 0.25 });
-          damageEnemy(target, cfg.damage);
-          if (target.hp > 0) pushEnemyBack(target, 55);
-          addParticles(target.x, target.y, cfg.light, 12, 150, 4);
+          damageEnemy(target, cfg.damage); if (target.hp > 0) pushEnemyBack(target, 55); addParticles(target.x, target.y, cfg.light, 12, 150, 4);
         } else if (t.type === 'snowman') {
-          t.recoil = 0.8; SFX.snowShoot();
-          addParticles(mx, my, cfg.light, 6, 90, 3.5);
+          t.recoil = 0.8; SFX.snowShoot(); addParticles(mx, my, cfg.light, 6, 90, 3.5);
           state.projectiles.push({ kind: 'snowball', level: t.level, x: mx, y: my, tx: target.x, ty: target.y, target, speed: 520, damage: cfg.damage, slow: cfg.slow, color: cfg.color, light: cfg.light, dark: cfg.dark });
         } else if (t.type === 'santa') {
-          t.recoil = 1.0; SFX.mortarShoot();
-          addParticles(mx, my, '#fde047', 12, 140, 5);
+          t.recoil = 1.0; SFX.mortarShoot(); addParticles(mx, my, '#fde047', 12, 140, 5);
           state.projectiles.push({ kind: 'gift_shell', level: t.level, sx: mx, sy: my, x: mx, y: my, tx: target.x, ty: target.y, progress: 0, duration: 0.65, damage: cfg.damage, splash: cfg.splash, color: cfg.color, light: cfg.light });
         }
       }
     }
-
     for (let i = state.projectiles.length - 1; i >= 0; i--) {
       const p = state.projectiles[i];
       if (p.kind === 'arrow' || p.kind === 'bullet' || p.kind === 'snowball') {
@@ -896,246 +852,345 @@
     c.restore();
   }
 
-  function drawSnowmanProp(c, x, y, scale) {
-    c.save(); c.translate(x, y); c.scale(scale, scale);
-    c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.ellipse(0, 18, 18, 7, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#f8fafc'; c.beginPath(); c.arc(0, 8, 14, 0, Math.PI * 2); c.arc(0, -9, 10, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#0f172a'; c.fillRect(-11, -21, 22, 4); c.fillRect(-7, -32, 14, 12);
-    c.fillStyle = '#dc2626'; c.fillRect(-10, -1, 20, 4);
-    c.restore();
-  }
-
-  function drawCandyCane(c, x, y, scale) {
-    c.save(); c.translate(x, y); c.scale(scale, scale);
-    c.strokeStyle = '#f8fafc'; c.lineWidth = 8; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(0, 26); c.lineTo(0, -12); c.arc(8, -12, 8, Math.PI, 0, false); c.stroke();
-    c.strokeStyle = '#dc2626'; c.lineWidth = 4; c.setLineDash([6, 6]);
-    c.beginPath(); c.moveTo(0, 26); c.lineTo(0, -12); c.arc(8, -12, 8, Math.PI, 0, false); c.stroke();
-    c.setLineDash([]); c.restore();
-  }
-
-  function drawSantaHouse(c, x, y) {
-    c.save(); c.translate(x, y);
-    c.fillStyle = 'rgba(0,0,0,0.32)'; c.beginPath(); c.ellipse(0, 32, 54, 16, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#7c2d12'; c.fillRect(-38, -12, 76, 40);
-    c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(-48, -10); c.lineTo(0, -48); c.lineTo(48, -10); c.closePath(); c.fill();
-    c.fillStyle = '#f8fafc'; c.beginPath(); c.moveTo(-48, -10); c.lineTo(-22, -29); c.lineTo(0, -18); c.lineTo(22, -29); c.lineTo(48, -10); c.lineTo(36, -3); c.lineTo(0, -10); c.lineTo(-36, -3); c.closePath(); c.fill();
-    c.fillStyle = '#fde047'; c.fillRect(-24, 2, 16, 14); c.fillRect(8, 2, 16, 14);
-    c.fillStyle = '#451a03'; c.fillRect(-8, 6, 16, 22);
-    c.restore();
-  }
-
-  function drawMap(c, mapData) {
-    const th = mapData.theme;
-    c.fillStyle = th.bgFill; c.fillRect(0, 0, 1000, 1000);
-    c.fillStyle = th.bgPatch;
-    for (let i = 0; i < 18; i++) {
-      const px = ((i * 197 + 60) % 920) + 40, py = ((i * 293 + 90) % 880) + 60;
-      c.beginPath(); c.ellipse(px, py, 56 + (i % 3) * 18, 28 + (i % 2) * 12, (i % 5) * 0.25, 0, Math.PI * 2); c.fill();
-    }
-    if (mapData.type === 'volcano') {
-      const g = c.createRadialGradient(500, 500, 90, 500, 500, 540);
-      g.addColorStop(0, 'rgba(234,88,12,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0.45)');
-      c.fillStyle = g; c.fillRect(0, 0, 1000, 1000);
-    }
-    for (const pts of mapData.paths) {
-      c.lineCap = 'round'; c.lineJoin = 'round';
-      c.strokeStyle = th.roadBorder; c.lineWidth = 66;
-      c.beginPath(); c.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y); c.stroke();
-      c.strokeStyle = th.roadFill; c.lineWidth = 52;
-      c.beginPath(); c.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y); c.stroke();
-      c.strokeStyle = th.roadDash; c.lineWidth = 3; c.setLineDash([12, 14]);
-      c.beginPath(); c.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y); c.stroke();
-      c.setLineDash([]);
-    }
-    if (mapData.type === 'snow_event') {
-      c.strokeStyle = '#334155'; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(410, 118); c.quadraticCurveTo(560, 155, 725, 112); c.stroke();
-      const sockColors = ['#dc2626', '#16a34a', '#2563eb', '#eab308'];
-      for (let i = 0; i < 4; i++) {
-        const sx = 455 + i * 74, sy = 132 + (i % 2 === 0 ? 6 : -2);
-        c.fillStyle = sockColors[i]; c.fillRect(sx, sy, 14, 22); c.fillRect(sx - 6, sy + 13, 20, 9);
-        c.fillStyle = '#f8fafc'; c.fillRect(sx - 1, sy - 3, 16, 6);
-      }
-      drawTree(c, 855, 195, 1.35, '#166534', '#15803d', true);
-      drawTree(c, 165, 290, 1.2, '#166534', '#15803d', true);
-      drawSnowmanProp(c, 275, 515, 1.15);
-      drawSnowmanProp(c, 845, 760, 1.05);
-      drawCandyCane(c, 535, 865, 1.1);
-      drawSantaHouse(c, 320, 865);
-    } else if (state.decor) {
-      for (const d of state.decor) {
-        if (d.kind === 'plant') drawTree(c, d.x, d.y, d.scale, th.decorPrimary, th.decorSecondary, false);
-        else { c.fillStyle = '#64748b'; c.beginPath(); c.ellipse(d.x, d.y, 12 * d.scale, 8 * d.scale, 0.2, 0, Math.PI * 2); c.fill(); }
-      }
-    }
-    const p0 = mapData.paths[0][0], pLast = mapData.paths[0][mapData.paths[0].length - 1];
-    c.fillStyle = '#22c55e'; c.beginPath(); c.arc(p0.x, p0.y, 12, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#ef4444'; c.beginPath(); c.arc(pLast.x, pLast.y, 12, 0, Math.PI * 2); c.fill();
-    for (const s of mapData.slots) {
-      const sel = state.selectedSlotId === s.id;
-      c.save(); c.translate(s.x, s.y);
-      c.fillStyle = 'rgba(0,0,0,0.3)'; c.beginPath(); c.ellipse(0, 5, 26, 22, 0, 0, Math.PI * 2); c.fill();
-      c.fillStyle = s.kind === 'orange' ? 'rgba(249,115,22,0.34)' : 'rgba(248,250,252,0.28)';
-      c.strokeStyle = sel ? '#fde047' : (s.kind === 'orange' ? '#fb923c' : '#e2e8f0');
-      c.lineWidth = sel ? 4 : 2.5; c.setLineDash([6, 4]);
-      c.beginPath(); c.arc(0, 0, 24, 0, Math.PI * 2); c.fill(); c.stroke(); c.setLineDash([]);
-      c.fillStyle = '#fff'; c.font = 'bold 13px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(s.kind === 'orange' ? '⚔' : '🏹', 0, 1); c.restore();
-    }
-  }
-
-  function drawTowerModel(c, type, level, x, y, scale, opts = {}) {
-    const cfg = TOWERS[type].levels[level - 1], angle = opts.angle || 0;
-    const recoil = opts.recoil || 0, drawPull = opts.drawPull || 0, stringVib = opts.stringVib || 0;
-    const swingAnim = opts.swingAnim || 0, windup = opts.windup || 0, loadAnim = opts.loadAnim || 0, barrelFlip = !!opts.barrelFlip;
-    c.save(); c.translate(x, y); c.scale(scale, scale);
-    c.fillStyle = 'rgba(0,0,0,0.34)'; c.beginPath(); c.ellipse(0, 7, 29, 23, 0, 0, Math.PI * 2); c.fill();
-    if (cfg.glow) { c.fillStyle = cfg.glow; c.beginPath(); c.arc(0, 0, 34, 0, Math.PI * 2); c.fill(); }
-    c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, 0, 23, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = cfg.light; c.lineWidth = 2.6; c.beginPath(); c.arc(0, 0, 23, 0, Math.PI * 2); c.stroke();
-
-    if (type === 'gifts') {
-      const colors = ['#dc2626', '#16a34a', '#eab308'];
-      const boxes = level === 1 ? [{dx:0,dy:0,s:1.15}] : level === 2 ? [{dx:-9,dy:3,s:0.9},{dx:9,dy:-2,s:0.9}] : [{dx:-11,dy:5,s:0.8},{dx:11,dy:4,s:0.8},{dx:0,dy:-8,s:0.95}];
-      boxes.forEach((b, idx) => {
-        c.save(); c.translate(b.dx, b.dy); c.scale(b.s, b.s);
-        c.fillStyle = colors[(level + idx) % colors.length]; c.fillRect(-13, -13, 26, 26);
-        c.strokeStyle = '#0f172a'; c.lineWidth = 1.6; c.strokeRect(-13, -13, 26, 26);
-        c.fillStyle = cfg.light; c.fillRect(-3.5, -13, 7, 26); c.fillRect(-13, -3.5, 26, 7);
-        c.beginPath(); c.arc(-5, -15, 5, 0, Math.PI * 2); c.arc(5, -15, 5, 0, Math.PI * 2); c.stroke();
-        c.restore();
+  function drawMapAndDecor() {
+    const md = state.mapData, th = md.theme, tNow = performance.now();
+    ctx.fillStyle = th.bgFill; ctx.fillRect(0, 0, 1000, 1000);
+    ctx.fillStyle = th.bgPatch;
+    if (md.type === 'forest') {
+      [[180,180,115],[720,150,135],[160,820,145],[840,800,125],[420,480,100],[880,220,95]].forEach(([px,py,r]) => {
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
       });
-      c.restore(); return;
+    } else if (md.type === 'desert') {
+      ctx.beginPath();
+      ctx.ellipse(260, 210, 240, 75, -0.15, 0, Math.PI * 2);
+      ctx.ellipse(780, 520, 210, 85, 0.2, 0, Math.PI * 2);
+      ctx.ellipse(220, 520, 180, 65, 0.1, 0, Math.PI * 2); ctx.fill();
+    } else if (md.type === 'volcano') {
+      [[220,190,140],[780,790,150],[170,830,120],[830,360,110]].forEach(([px,py,r]) => {
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+      });
+      const lg = ctx.createRadialGradient(470, 500, 15, 470, 500, 135);
+      lg.addColorStop(0, '#fef08a'); lg.addColorStop(0.55, '#f97316'); lg.addColorStop(1, '#9a3412');
+      ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(470, 500, 130, 68, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(210, 250); ctx.lineTo(280, 210); ctx.lineTo(340, 230); ctx.lineTo(430, 150); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(640, 880); ctx.lineTo(720, 820); ctx.lineTo(790, 845); ctx.lineTo(890, 760); ctx.stroke();
+      ctx.fillStyle = '#3f3f46'; ctx.beginPath(); ctx.moveTo(765, 235); ctx.lineTo(825, 130); ctx.lineTo(865, 130); ctx.lineTo(925, 235); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.ellipse(845, 130, 20, 7, 0, 0, Math.PI * 2); ctx.fill();
+      [0, 1].forEach(idx => {
+        const bx = 815 + idx * 58, by = 92 + Math.sin(tNow * 0.005 + idx * 2) * 14;
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(bx - 3, by - 3, 4, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (md.type === 'snow_event') {
+      [[150,240,180,95],[850,760,190,105],[170,790,210,115],[830,270,170,85]].forEach(([sx,sy,rx,ry]) => {
+        ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(410, 72); ctx.quadraticCurveTo(660, 102, 920, 72); ctx.stroke();
+      ['#ef4444','#22c55e','#3b82f6','#eab308','#a855f7','#ec4899'].forEach((col, i) => {
+        const sx = 450 + i * 82, sy = 84 + Math.sin((i + 1) * 0.5) * 12;
+        ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(sx - 8, sy, 16, 22, 4); ctx.roundRect(sx - 8, sy + 14, 24, 10, 5); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(sx - 9, sy - 2, 18, 6);
+      });
+      drawTree(ctx, 495, 515, 2.2, '#15803d', '#16a34a', true);
     }
 
-    if (type === 'snowman') {
-      c.save(); c.rotate(angle - recoil * 0.14);
-      c.fillStyle = '#f8fafc'; c.beginPath(); c.arc(0, 0, 17, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = cfg.dark; c.lineWidth = 2; c.stroke();
-      c.fillStyle = '#0f172a';
-      c.fillRect(-11, -13, 22, 6); c.fillRect(-6, -7, 12, 5);
-      c.fillStyle = '#dc2626'; c.fillRect(-14, 7, 28, 4);
-      c.fillStyle = '#f97316'; c.beginPath(); c.moveTo(12, 0); c.lineTo(24, -3); c.lineTo(24, 3); c.closePath(); c.fill();
-      if (level >= 2) { c.fillStyle = cfg.light; c.beginPath(); c.arc(-7, -10, 4, 0, Math.PI * 2); c.arc(7, -10, 4, 0, Math.PI * 2); c.fill(); }
-      c.restore(); c.restore(); return;
+    for (const d of state.decor) {
+      ctx.save(); ctx.translate(d.x, d.y); ctx.scale(d.scale, d.scale);
+      if (d.kind === 'rock') {
+        ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(4, 9, 19, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = md.type === 'forest' ? '#475569' : '#78716c'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = md.type === 'forest' ? '#94a3b8' : '#a8a29e'; ctx.beginPath(); ctx.arc(-3, -3, 10, 0, Math.PI * 2); ctx.fill();
+      } else if (md.type === 'forest') {
+        drawTree(ctx, 0, 0, 1.0, th.decorPrimary, th.decorSecondary, false);
+      } else {
+        ctx.fillStyle = 'rgba(0,0,0,0.24)'; ctx.beginPath(); ctx.ellipse(3, 18, 19, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#166534'; ctx.beginPath();
+        ctx.roundRect(-7, -22, 14, 40, 7); ctx.roundRect(-18, -12, 12, 8, 4);
+        ctx.roundRect(-18, -20, 7, 14, 3.5); ctx.roundRect(6, -8, 12, 8, 4); ctx.roundRect(11, -18, 7, 16, 3.5); ctx.fill();
+        ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(0, -24, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
     }
 
-    if (type === 'santa') {
-      c.save(); c.rotate(angle - recoil * 0.16);
-      c.fillStyle = '#7f1d1d'; c.beginPath(); c.arc(-3, 0, 21, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = cfg.light; c.lineWidth = 2; c.stroke();
-      c.fillStyle = '#dc2626'; c.beginPath(); c.arc(0, 0, 14, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#f8fafc'; c.beginPath(); c.arc(2, 0, 8, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(-4, -9); c.lineTo(18, 0); c.lineTo(-4, 9); c.closePath(); c.fill();
-      c.fillStyle = '#f8fafc'; c.beginPath(); c.arc(18, 0, 3.5, 0, Math.PI * 2); c.fill();
-      c.fillStyle = cfg.dark; c.fillRect(6, -5.5, 22 - recoil * 7, 11);
-      c.strokeStyle = cfg.light; c.lineWidth = 1.6; c.strokeRect(6, -5.5, 22 - recoil * 7, 11);
-      c.restore(); c.restore(); return;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const pts of md.paths) {
+      [[66, 'rgba(0,0,0,0.28)', 5], [60, th.roadBorder, 0], [48, th.roadFill, 0]].forEach(([w, col, dy]) => {
+        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath();
+        pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y + dy) : ctx.lineTo(p.x, p.y + dy)); ctx.stroke();
+      });
+      ctx.strokeStyle = th.roadDash; ctx.lineWidth = 4; ctx.setLineDash([14, 14]); ctx.beginPath();
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke(); ctx.setLineDash([]);
     }
 
-    c.save(); c.rotate(angle);
+    const pStart = md.paths[0][0], pulse = Math.sin(tNow * 0.005) * 4;
+    ctx.save(); ctx.translate(pStart.x, pStart.y);
+    ctx.fillStyle = 'rgba(147,51,234,0.35)'; ctx.beginPath(); ctx.arc(0, 0, 42 + pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3b0764'; ctx.strokeStyle = '#e9d5ff'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse(0, 0, 24, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.ellipse(0, 0, 13, 20, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = md.type === 'snow_event' ? '#0f172a' : '#f8fafc'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Портал', 0, -42);
+    ctx.restore();
+
+    const pEnd = md.paths[0][md.paths[0].length - 1];
+    ctx.save(); ctx.translate(pEnd.x, pEnd.y);
+    if (md.type === 'snow_event') {
+      ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(-36, -24, 72, 50, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(-44, -22); ctx.lineTo(0, -54); ctx.lineTo(44, -22); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.fillRect(-20, -10, 18, 18);
+      ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-54, 24); ctx.lineTo(-54, -14); ctx.arc(-44, -14, 10, Math.PI, 0); ctx.stroke();
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.moveTo(-54, 24); ctx.lineTo(-54, -14); ctx.arc(-44, -14, 10, Math.PI, 0); ctx.stroke(); ctx.setLineDash([]);
+    } else {
+      ctx.fillStyle = '#475569'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(-34, -26, 68, 52, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b';
+      for (let bx = -32; bx <= 18; bx += 20) { ctx.fillRect(bx, -36, 14, 12); ctx.strokeRect(bx, -36, 14, 12); }
+      ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(0, 12, 14, Math.PI, 0); ctx.lineTo(14, 26); ctx.lineTo(-14, 26); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, -36); ctx.lineTo(0, -56); ctx.stroke();
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(20, -49); ctx.lineTo(0, -42); ctx.closePath(); ctx.fill();
+    }
+    const hpPct = Math.max(0, Math.round((state.castleHp / state.maxCastleHp) * 100));
+    ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.beginPath(); ctx.roundRect(-40, 34, 80, 13, 5); ctx.fill();
+    ctx.fillStyle = hpPct > 50 ? '#22c55e' : hpPct > 25 ? '#f59e0b' : '#ef4444';
+    ctx.beginPath(); ctx.roundRect(-38, 36, 76 * (hpPct / 100), 9, 4); ctx.fill();
+    ctx.fillStyle = md.type === 'snow_event' ? '#0f172a' : '#fff'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`${md.type === 'snow_event' ? 'Домик' : 'Замок'} ${hpPct}%`, 0, 60);
+    ctx.restore();
+  }
+  function drawSlots() {
+    for (const s of state.mapData.slots) {
+      if (state.towers.some(t => t.slotId === s.id)) continue;
+      const isSel = state.selectedSlotId === s.id;
+      ctx.save(); ctx.translate(s.x, s.y);
+      ctx.fillStyle = s.kind === 'orange' ? 'rgba(249,115,22,0.34)' : 'rgba(255,255,255,0.34)';
+      ctx.strokeStyle = s.kind === 'orange' ? '#ea580c' : (state.mapData.type === 'snow_event' ? '#334155' : '#f8fafc');
+      ctx.lineWidth = isSel ? 4 : 3;
+      ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = s.kind === 'orange' ? '#fed7aa' : (state.mapData.type === 'snow_event' ? '#0f172a' : '#ffffff');
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(7, 0); ctx.moveTo(0, -7); ctx.lineTo(0, 7); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawTowerModel(c, type, level, x, y, scale, tObj = null) {
+    const cfg = TOWERS[type].levels[level - 1];
+    c.save(); c.translate(x, y); c.scale(scale, scale);
+
+    c.fillStyle = 'rgba(0,0,0,0.36)';
+    c.beginPath(); c.ellipse(0, 7, 25, 21, 0, 0, Math.PI * 2); c.fill();
+
+    if (cfg.glow) {
+      const g = c.createRadialGradient(0, 0, 10, 0, 0, 32);
+      g.addColorStop(0, cfg.glow); g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(0, 0, 32, 0, Math.PI * 2); c.fill();
+    }
+
+    const bg = c.createRadialGradient(-5, -5, 3, 0, 0, 24);
+    bg.addColorStop(0, '#334155'); bg.addColorStop(0.7, '#0f172a'); bg.addColorStop(1, '#020617');
+    c.fillStyle = bg; c.strokeStyle = cfg.color; c.lineWidth = 3.2 + level * 0.35;
+    c.beginPath(); c.arc(0, 0, 23.5, 0, Math.PI * 2); c.fill(); c.stroke();
+
+    c.strokeStyle = cfg.light; c.lineWidth = 1.3;
+    c.beginPath(); c.arc(0, 0, 18, 0, Math.PI * 2); c.stroke();
+
+    const ang = tObj ? tObj.angle : -0.4;
+    c.save(); c.rotate(ang);
+
     if (type === 'bow') {
-      const pull = drawPull * 11, vib = Math.sin(stringVib * Math.PI * 8) * stringVib * 5;
-      c.strokeStyle = cfg.dark; c.lineWidth = 2.6; c.beginPath(); c.moveTo(4, -18); c.quadraticCurveTo(-12 - pull + vib, 0, 4, 18); c.stroke();
-      c.strokeStyle = cfg.color; c.lineWidth = 5.5; c.beginPath(); c.arc(2, 0, 17, -1.15, 1.15); c.stroke();
-      c.strokeStyle = cfg.light; c.lineWidth = 2; c.beginPath(); c.arc(3, 0, 15, -1.0, 1.0); c.stroke();
-      const ax = 18 - pull; c.strokeStyle = '#f8fafc'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(ax - 18, 0); c.lineTo(ax + 6, 0); c.stroke();
-      c.fillStyle = cfg.light; c.beginPath(); c.moveTo(ax + 12, 0); c.lineTo(ax + 3, -5); c.lineTo(ax + 3, 5); c.closePath(); c.fill();
+      const pull = tObj ? tObj.drawPull * 11 : 4;
+      const vib = (tObj && tObj.stringVib > 0) ? Math.sin(tObj.stringVib * 48) * 6 * tObj.stringVib : 0;
+      c.strokeStyle = cfg.dark; c.lineWidth = 5.5; c.lineCap = 'round';
+      c.beginPath(); c.arc(-2, 0, 15, -1.4, 1.4); c.stroke();
+      c.strokeStyle = cfg.color; c.lineWidth = 3.2;
+      c.beginPath(); c.arc(-2, 0, 15, -1.35, 1.35); c.stroke();
+      c.strokeStyle = '#f8fafc'; c.lineWidth = 1.7;
+      c.beginPath(); c.moveTo(2, -14.5); c.lineTo(2 - pull + vib, 0); c.lineTo(2, 14.5); c.stroke();
+      if (!tObj || tObj.drawPull > 0.05) {
+        c.strokeStyle = '#fde68a'; c.lineWidth = 2.2;
+        c.beginPath(); c.moveTo(-6 - pull, 0); c.lineTo(17 - pull, 0); c.stroke();
+        c.fillStyle = cfg.light;
+        c.beginPath(); c.moveTo(22 - pull, 0); c.lineTo(14 - pull, -4); c.lineTo(14 - pull, 4); c.closePath(); c.fill();
+      }
     } else if (type === 'mortar') {
-      const rec = recoil * 8, ld = loadAnim * 5;
-      c.fillStyle = cfg.dark; c.beginPath(); c.arc(-2, 0, 17, 0, Math.PI * 2); c.fill();
-      c.fillStyle = cfg.color; c.fillRect(-10 - rec + ld, -11, 27, 22);
-      c.strokeStyle = cfg.light; c.lineWidth = 2; c.strokeRect(-10 - rec + ld, -11, 27, 22);
-      c.fillStyle = '#090d16'; c.beginPath(); c.ellipse(17 - rec + ld, 0, 5, 10, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#0f172a'; c.beginPath(); c.arc(-9, -11, 3.6, 0, Math.PI * 2); c.arc(-4, -12, 3.6, 0, Math.PI * 2); c.fill();
+      c.translate(tObj ? -(tObj.recoil * 7) : 0, 0);
+      c.fillStyle = '#475569'; c.fillRect(-12, -10, 16, 20);
+      c.fillStyle = cfg.color; c.strokeStyle = cfg.light; c.lineWidth = 1.8;
+      c.beginPath(); c.roundRect(-7, -8, 25, 16, 4); c.fill(); c.stroke();
+      c.fillStyle = cfg.light; c.fillRect(11, -9, 4, 18);
+      if (tObj && tObj.loadAnim > 0) {
+        const sx = 24 - tObj.loadAnim * 14;
+        c.fillStyle = '#0f172a'; c.beginPath(); c.arc(sx, 0, 5.5, 0, Math.PI * 2); c.fill();
+      }
     } else if (type === 'gatling') {
-      const rec = recoil * 6, off = barrelFlip ? 2 : -2;
-      c.fillStyle = cfg.dark; c.fillRect(-12 - rec, -12, 16, 24);
-      c.fillStyle = cfg.color; c.fillRect(0 - rec, -8.5 + off, 25, 6.5); c.fillRect(0 - rec, 2.0 - off, 25, 6.5);
-      c.strokeStyle = cfg.light; c.lineWidth = 1.6; c.strokeRect(0 - rec, -8.5 + off, 25, 6.5); c.strokeRect(0 - rec, 2.0 - off, 25, 6.5);
+      const rec = tObj ? tObj.recoil * 4 : 0;
+      const shift = (tObj && tObj.barrelFlip) ? 1.5 : -1.5;
+      c.fillStyle = '#334155'; c.fillRect(-12, -11, 15, 22);
+      c.fillStyle = '#eab308'; c.fillRect(-10, 10, 10, 5);
+      c.fillStyle = cfg.color; c.strokeStyle = cfg.light; c.lineWidth = 1.5;
+      c.fillRect(-1 - rec, -7 + shift, 24, 5.5); c.strokeRect(-1 - rec, -7 + shift, 24, 5.5);
+      c.fillRect(-1 - rec, 1.5 - shift, 24, 5.5); c.strokeRect(-1 - rec, 1.5 - shift, 24, 5.5);
+      c.fillStyle = cfg.light; c.fillRect(14 - rec, -8, 3.5, 16);
     } else if (type === 'sword') {
-      const sw = swingAnim > 0 ? Math.sin(swingAnim * Math.PI) * 1.45 - 0.55 : -windup * 0.5;
-      c.rotate(sw);
-      c.fillStyle = cfg.dark; c.fillRect(-12, -3.5, 10, 7);
-      c.fillStyle = cfg.light; c.fillRect(-3, -10, 5, 20);
-      c.fillStyle = cfg.color; c.beginPath(); c.moveTo(2, -5.5); c.lineTo(25, -3.5); c.lineTo(31, 0); c.lineTo(25, 3.5); c.lineTo(2, 5.5); c.closePath(); c.fill();
+      const wind = tObj ? -(tObj.windup || 0) * 0.65 : 0;
+      const swing = (tObj && tObj.swingAnim > 0) ? Math.sin(tObj.swingAnim * Math.PI) * 1.65 : 0;
+      c.rotate(wind + swing - 0.35);
+      c.fillStyle = '#78350f'; c.fillRect(-13, -2.5, 7, 5);
+      c.fillStyle = cfg.light; c.fillRect(-6, -8.5, 4, 17);
+      c.fillStyle = cfg.color; c.beginPath();
+      c.moveTo(-2, -4.5); c.lineTo(18, -3); c.lineTo(24, 0); c.lineTo(18, 3); c.lineTo(-2, 4.5); c.closePath(); c.fill();
+      c.strokeStyle = cfg.light; c.lineWidth = 1.4; c.beginPath(); c.moveTo(0, 0); c.lineTo(20, 0); c.stroke();
     }
-    c.restore(); c.restore();
-  }
-  function drawEnemy(c, e) {
-    c.save(); c.translate(e.x, e.y);
-    const bob = Math.sin(e.animPhase) * (e.isBoss ? 2.5 : 1.8), r = e.radius;
-    c.fillStyle = 'rgba(0,0,0,0.34)'; c.beginPath(); c.ellipse(0, r * 0.72, r * 0.9, r * 0.35, 0, 0, Math.PI * 2); c.fill();
-    c.fillStyle = e.color; c.beginPath(); c.arc(0, bob, r, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = e.slowPct > 0 ? '#7dd3fc' : e.dark; c.lineWidth = e.slowPct > 0 ? 4 : 3; c.stroke();
-    c.fillStyle = e.light; c.beginPath(); c.arc(-r * 0.28, bob - r * 0.28, r * 0.25, 0, Math.PI * 2); c.fill();
-    if (e.slowPct > 0) {
-      c.strokeStyle = 'rgba(125,211,252,0.75)'; c.lineWidth = 2;
-      c.beginPath(); c.arc(0, bob, r + 4, 0, Math.PI * 2); c.stroke();
+    if (type === 'gifts') {
+      c.rotate(-ang);
+      const drawGift = (gx, gy, sz, boxCol, ribCol) => {
+        c.fillStyle = boxCol; c.strokeStyle = '#0f172a'; c.lineWidth = 1.4;
+        c.beginPath(); c.roundRect(gx - sz / 2, gy - sz / 2, sz, sz, 3); c.fill(); c.stroke();
+        c.fillStyle = ribCol;
+        c.fillRect(gx - 2, gy - sz / 2, 4, sz); c.fillRect(gx - sz / 2, gy - 2, sz, 4);
+      };
+      if (level === 1) drawGift(0, 0, 22, '#dc2626', '#fde047');
+      else if (level === 2) { drawGift(-7, 3, 17, '#dc2626', '#fde047'); drawGift(7, -3, 17, '#16a34a', '#ffffff'); }
+      else { drawGift(-8, 4, 16, '#eab308', '#fef08a'); drawGift(8, 4, 16, '#0284c7', '#bae6fd'); drawGift(0, -7, 17, '#eab308', '#38bdf8'); }
+    } else if (type === 'snowman') {
+      c.rotate(-ang);
+      c.fillStyle = '#ffffff'; c.strokeStyle = '#94a3b8'; c.lineWidth = 1.6;
+      c.beginPath(); c.arc(0, 5, 13, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(0, -8, 9.5, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#f97316'; c.beginPath(); c.moveTo(0, -8); c.lineTo(10, -6.5); c.lineTo(0, -5); c.closePath(); c.fill();
+      if (level >= 3) {
+        c.fillStyle = '#090d16'; c.fillRect(-11, -17, 22, 3.5); c.fillRect(-7, -26, 14, 10);
+        c.fillStyle = level === 4 ? '#9333ea' : '#38bdf8'; c.fillRect(-7, -20, 14, 2.5);
+      }
+      if (level === 4) {
+        c.fillStyle = '#090d16'; c.fillRect(-8, -11.5, 6.5, 4); c.fillRect(1.5, -11.5, 6.5, 4); c.fillRect(-2, -10.5, 4, 1.5);
+      } else {
+        c.fillStyle = '#0f172a'; c.beginPath(); c.arc(-3.5, -10, 1.5, 0, Math.PI * 2); c.arc(3.5, -10, 1.5, 0, Math.PI * 2); c.fill();
+      }
+    } else if (type === 'santa') {
+      c.fillStyle = '#991b1b'; c.strokeStyle = '#fde047'; c.lineWidth = 1.8;
+      c.beginPath(); c.roundRect(-14, -13, 22, 26, 5); c.fill(); c.stroke();
+      c.fillStyle = '#dc2626'; c.beginPath(); c.arc(-2, 0, 10, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ffffff'; c.beginPath(); c.arc(4, 0, 6.5, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(-10, -6); c.lineTo(2, 0); c.lineTo(-10, 6); c.closePath(); c.fill();
+      c.translate(tObj ? -(tObj.recoil * 5) : 0, 0);
+      c.fillStyle = cfg.color; c.strokeStyle = cfg.light; c.lineWidth = 1.8;
+      c.beginPath(); c.roundRect(-2, 4, 24, 9, 3); c.fill(); c.stroke();
+      c.fillStyle = cfg.light; c.fillRect(18, 3, 4, 11);
     }
-    if (e.isBoss) {
-      c.fillStyle = '#fde047'; c.beginPath();
-      c.moveTo(-r*0.5, bob-r*0.75); c.lineTo(-r*0.35, bob-r*1.25); c.lineTo(0, bob-r*0.9);
-      c.lineTo(r*0.35, bob-r*1.25); c.lineTo(r*0.5, bob-r*0.75); c.closePath(); c.fill();
+
+    c.restore();
+
+    if (tObj) {
+      if ((type === 'sword' || type === 'gifts') && tObj.maxHp > 0) {
+        const hpR = Math.max(0, tObj.hp / tObj.maxHp);
+        c.fillStyle = 'rgba(15,23,42,0.92)'; c.beginPath(); c.roundRect(-20, -34, 40, 6, 3); c.fill();
+        c.fillStyle = hpR > 0.5 ? '#22c55e' : hpR > 0.25 ? '#f59e0b' : '#ef4444';
+        c.beginPath(); c.roundRect(-19, -33, 38 * hpR, 4, 2); c.fill();
+      }
+      c.fillStyle = 'rgba(15,23,42,0.94)'; c.strokeStyle = cfg.light; c.lineWidth = 1.2;
+      c.beginPath(); c.roundRect(-18, 16, 36, 14, 4); c.fill(); c.stroke();
+      c.fillStyle = '#fde047'; c.font = 'bold 10px sans-serif'; c.textAlign = 'center'; c.fillText(`Ур.${level}`, 0, 26.5);
     }
-    const bw = e.isBoss ? 58 : 38, bh = 6, pct = Math.max(0, e.hp / e.maxHp);
-    c.fillStyle = 'rgba(15,23,42,0.85)'; c.fillRect(-bw / 2, -r - 17, bw, bh);
-    c.fillStyle = pct > 0.5 ? '#22c55e' : (pct > 0.25 ? '#eab308' : '#ef4444');
-    c.fillRect(-bw / 2, -r - 17, bw * pct, bh);
-    c.fillStyle = '#fff'; c.font = 'bold 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(String(e.level), 0, bob + 1); c.restore();
+    c.restore();
   }
 
-  function renderGame(nowSec) {
-    drawMap(ctx, state.mapData);
-    if (state.selectedSlotId !== null) {
-      const slot = state.mapData.slots.find(s => s.id === state.selectedSlotId);
-      const ex = state.towers.find(t => t.slotId === state.selectedSlotId);
-      if (slot && ex && ex.type !== 'gifts') {
-        const rng = TOWERS[ex.type].levels[ex.level - 1].range * RANGE_UNIT;
-        ctx.save(); ctx.fillStyle = 'rgba(56,189,248,0.12)'; ctx.strokeStyle = 'rgba(56,189,248,0.65)'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(slot.x, slot.y, rng, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
-      }
-    }
+  function drawTowers() {
     for (const t of state.towers) {
-      drawTowerModel(ctx, t.type, t.level, t.x, t.y, 1, t);
-      if ((t.type === 'sword' || t.type === 'gifts') && t.maxHp > 0) {
-        const pct = Math.max(0, t.hp / t.maxHp);
-        ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(t.x - 22, t.y - 35, 44, 5.5);
-        ctx.fillStyle = pct > 0.45 ? '#38bdf8' : '#f97316'; ctx.fillRect(t.x - 22, t.y - 35, 44 * pct, 5.5);
+      const cfg = TOWERS[t.type].levels[t.level - 1];
+      if (state.selectedSlotId === t.slotId && cfg.range > 0) {
+        ctx.save(); ctx.fillStyle = 'rgba(56,189,248,0.14)'; ctx.strokeStyle = 'rgba(56,189,248,0.7)'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(t.x, t.y, cfg.range * RANGE_UNIT, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
       }
+      drawTowerModel(ctx, t.type, t.level, t.x, t.y, 1.0, t);
     }
-    for (const e of state.enemies) drawEnemy(ctx, e);
+  }
+
+  function drawEnemies() {
+    const isNy = state.mapData.type === 'snow_event';
+    for (const e of state.enemies) {
+      if (e.hp <= 0) continue;
+      const bob = Math.sin(e.animPhase) * 2.5;
+      ctx.save(); ctx.translate(e.x, e.y + bob);
+      ctx.fillStyle = 'rgba(0,0,0,0.34)'; ctx.beginPath();
+      ctx.ellipse(0, e.radius * 0.85 - bob, e.radius * 0.96, e.radius * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+
+      const bg = ctx.createRadialGradient(-e.radius * 0.3, -e.radius * 0.3, 3, 0, 0, e.radius);
+      bg.addColorStop(0, e.light); bg.addColorStop(0.65, e.color); bg.addColorStop(1, e.dark);
+      ctx.fillStyle = bg; ctx.strokeStyle = e.slowPct > 0 ? '#38bdf8' : e.dark; ctx.lineWidth = e.isBoss ? 4 : 3;
+      ctx.beginPath(); ctx.arc(0, 0, e.radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      if (e.level >= 3 && !e.isBoss) {
+        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, e.radius * 0.72, 0.4, Math.PI - 0.4); ctx.stroke();
+      }
+      if (e.level >= 5 && !e.isBoss && !isNy) {
+        ctx.fillStyle = '#f8fafc';
+        [-1, 1].forEach(dir => {
+          ctx.beginPath(); ctx.moveTo(dir * e.radius * 0.65, -e.radius * 0.55);
+          ctx.lineTo(dir * e.radius * 1.1, -e.radius * 1.12); ctx.lineTo(dir * e.radius * 0.25, -e.radius * 0.85); ctx.closePath(); ctx.fill();
+        });
+      }
+      if (isNy) {
+        ctx.fillStyle = '#dc2626'; ctx.beginPath();
+        ctx.moveTo(-e.radius * 0.75, -e.radius * 0.55); ctx.lineTo(0, -e.radius * 1.45); ctx.lineTo(e.radius * 0.75, -e.radius * 0.55); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-e.radius * 0.82, -e.radius * 0.68, e.radius * 1.64, 6, 3); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -e.radius * 1.48, 4.5, 0, Math.PI * 2); ctx.fill();
+      } else if (e.isBoss) {
+        ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#854d0e'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-16, -e.radius + 4); ctx.lineTo(-18, -e.radius - 12); ctx.lineTo(-7, -e.radius - 3);
+        ctx.lineTo(0, -e.radius - 15); ctx.lineTo(7, -e.radius - 3); ctx.lineTo(18, -e.radius - 12);
+        ctx.lineTo(16, -e.radius + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      ctx.fillStyle = e.isBoss ? '#fef08a' : '#ffffff';
+      [-0.32, 0.32].forEach(ox => { ctx.beginPath(); ctx.arc(ox * e.radius, -e.radius * 0.14, e.radius * 0.2, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = '#0f172a';
+      [-0.28, 0.36].forEach(ox => { ctx.beginPath(); ctx.arc(ox * e.radius, -e.radius * 0.14, e.radius * 0.1, 0, Math.PI * 2); ctx.fill(); });
+
+      const barW = e.isBoss ? 54 : 32, hpR = Math.max(0, e.hp / e.maxHp);
+      const topY = (e.isBoss || isNy) ? -e.radius - 24 : -e.radius - 13;
+      ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.fillRect(-barW / 2, topY, barW, 6);
+      ctx.fillStyle = e.slowPct > 0 ? '#38bdf8' : '#22c55e'; ctx.fillRect(-barW / 2 + 1, topY + 1, (barW - 2) * hpR, 4);
+      ctx.restore();
+    }
+  }
+  function drawEffects() {
     for (const p of state.projectiles) {
-      ctx.save();
+      ctx.save(); ctx.translate(p.x, p.y);
       if (p.kind === 'arrow') {
-        ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(8, 0); ctx.stroke();
-        ctx.fillStyle = p.light; ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(4, -5); ctx.lineTo(4, 5); ctx.closePath(); ctx.fill();
+        ctx.rotate(p.angle); ctx.strokeStyle = p.light; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(12, 0); ctx.stroke();
+        ctx.fillStyle = p.color; ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(8, -4.5); ctx.lineTo(8, 4.5); ctx.closePath(); ctx.fill();
       } else if (p.kind === 'bullet') {
-        ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-        ctx.fillStyle = '#fde047'; ctx.fillRect(-10, -2.5, 20, 5);
+        ctx.rotate(p.angle); ctx.fillStyle = p.light; ctx.fillRect(-9, -2, 18, 4);
       } else if (p.kind === 'snowball') {
-        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = p.color; ctx.strokeStyle = p.light; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       } else if (p.kind === 'gift_shell') {
-        ctx.translate(p.x, p.y); ctx.rotate(nowSec * 9);
-        ctx.fillStyle = p.color; ctx.fillRect(-8, -8, 16, 16);
+        ctx.fillStyle = p.color; ctx.strokeStyle = p.light; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-8, -8, 16, 16, 3); ctx.fill(); ctx.stroke();
         ctx.fillStyle = p.light; ctx.fillRect(-2, -8, 4, 16); ctx.fillRect(-8, -2, 16, 4);
       } else {
-        ctx.fillStyle = '#334155'; ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
       ctx.restore();
     }
     for (const s of state.slashes) {
-      const a = s.life / s.maxLife; ctx.save();
+      const a = Math.max(0, s.life / s.maxLife); ctx.save();
       if (s.kind === 'explosion') {
-        ctx.strokeStyle = s.color; ctx.globalAlpha = a * 0.85; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.radius * (1.15 - a * 0.45), 0, Math.PI * 2); ctx.stroke();
+        const curR = s.radius * (1.15 - a * 0.45);
+        ctx.fillStyle = `rgba(249,115,22,${a * 0.42})`; ctx.strokeStyle = s.color || `rgba(253,224,71,${a * 0.9})`; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(s.x, s.y, curR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       } else {
-        ctx.strokeStyle = s.light; ctx.globalAlpha = a; ctx.lineWidth = 8; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.radius, s.angle - 0.9, s.angle + 0.9); ctx.stroke();
+        ctx.translate(s.x, s.y); ctx.rotate(s.angle); ctx.strokeStyle = s.light; ctx.globalAlpha = a; ctx.lineWidth = 9;
+        ctx.beginPath(); ctx.arc(0, 0, s.radius * 0.85, -0.75, 0.75); ctx.stroke();
       }
       ctx.restore();
     }
@@ -1145,133 +1200,116 @@
     }
     for (const fl of state.floaters) {
       ctx.save(); ctx.globalAlpha = Math.max(0, fl.life / fl.maxLife);
-      ctx.font = '900 16px system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.strokeStyle = '#090d16'; ctx.lineWidth = 3.5; ctx.strokeText(fl.text, fl.x, fl.y);
-      ctx.fillStyle = fl.color; ctx.fillText(fl.text, fl.x, fl.y); ctx.restore();
+      ctx.fillStyle = fl.color; ctx.strokeStyle = '#090d16'; ctx.lineWidth = 3;
+      ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.strokeText(fl.text, fl.x, fl.y); ctx.fillText(fl.text, fl.x, fl.y);
+      ctx.restore();
     }
-    if (state.mapData.type === 'snow_event') drawSnowOverlay(ctx, nowSec, 55);
   }
 
-  const snowFlakes = Array.from({ length: 60 }, (_, i) => ({
-    x: (i * 173) % 1000, y: (i * 251) % 1000, r: 2 + (i % 4) * 1.1, spd: 28 + (i % 5) * 14, drift: (i % 2 === 0 ? 1 : -1) * (8 + (i % 4) * 5)
-  }));
-  function drawSnowOverlay(c, nowSec, count) {
-    c.save(); c.fillStyle = 'rgba(255,255,255,0.85)';
-    for (let i = 0; i < count; i++) {
-      const f = snowFlakes[i];
-      const x = ((f.x + Math.sin(nowSec * 0.8 + i) * f.drift * 2.5) % 1000 + 1000) % 1000;
-      const y = ((f.y + nowSec * f.spd) % 1000 + 1000) % 1000;
-      c.beginPath(); c.arc(x, y, f.r, 0, Math.PI * 2); c.fill();
-    }
-    c.restore();
+  let shopTab = 'ranged';
+  function makePreviewCanvas(type) {
+    const cv = document.createElement('canvas');
+    cv.width = 92; cv.height = 92; cv.className = 'tower-preview';
+    const c2 = cv.getContext('2d'); c2.scale(2, 2);
+    drawTowerModel(c2, type, 1, 23, 23, 0.82, null);
+    return cv;
   }
-
-  let lastTime = performance.now();
-  function loop(now) {
-    const dt = Math.min(0.05, (now - lastTime) / 1000), nowSec = now / 1000;
-    lastTime = now;
-    if (state.screen === 'game') { updateGame(dt); renderGame(nowSec); }
-    else if (state.screen === 'menu') { mctx.clearRect(0, 0, 1000, 1000); drawSnowOverlay(mctx, nowSec, 48); }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-  const SHOP_TABS = [
-    { key: 'ranged', label: 'Дальний бой', items: ['mortar', 'gatling'] },
-    { key: 'melee', label: 'Ближний бой', items: ['sword'] }
-  ];
-  let shopTabIdx = 0;
 
   function renderShop() {
     document.getElementById('shop-coins').textContent = saveData.coins;
-    const tab = SHOP_TABS[shopTabIdx];
-    document.getElementById('shop-tab-label').textContent = tab.label;
+    document.getElementById('shop-tab-label').textContent = shopTab === 'ranged' ? 'Дальний бой →' : '← Ближний бой';
     const list = document.getElementById('shop-list'); list.innerHTML = '';
-    for (const key of tab.items) {
-      const def = TOWERS[key], owned = saveData.unlocked.includes(key), canAfford = saveData.coins >= def.shopCoins;
+    const keys = shopTab === 'ranged' ? ['bow', 'mortar', 'gatling'] : ['sword'];
+    for (const k of keys) {
+      const def = TOWERS[k], l1 = def.levels[0], owned = saveData.unlocked.includes(k);
       const card = document.createElement('div'); card.className = 'shop-card';
-      const cv = document.createElement('canvas'); cv.width = 96; cv.height = 96; cv.className = 'tower-preview';
-      drawTowerModel(cv.getContext('2d'), key, 1, 48, 48, 1.15);
       const info = document.createElement('div'); info.className = 'shop-info';
-      const l1 = def.levels[0];
-      info.innerHTML = `<div class="shop-name">${def.name}</div><div class="shop-meta">Слот: ${def.slotKind === 'orange' ? '⚔ Оранжевый' : '🏹 Белый'} • Урон: ${l1.damage} • КД: ${l1.cooldown}с</div>`;
+      const stats = k === 'sword' ? `HP ${l1.hp} · Урон ${l1.damage} · ${l1.cooldown}с` : `Урон ${l1.damage} · Рад. ${l1.range} · ${l1.cooldown}с`;
+      info.innerHTML = `<div class="shop-name">${def.name}</div><div class="shop-meta">${stats} · Постройка ${l1.cost} зол.</div>`;
       const btn = document.createElement('button');
-      btn.className = 'btn ' + (owned ? 'btn-owned' : (canAfford ? 'btn-buy' : 'btn-disabled'));
-      btn.textContent = owned ? 'Куплено' : `Купить (${def.shopCoins} 🪙)`; btn.disabled = owned || !canAfford;
-      btn.onclick = () => {
-        if (saveData.unlocked.includes(key) || saveData.coins < def.shopCoins) return;
-        saveData.coins -= def.shopCoins; saveData.unlocked.push(key); persistSave(); renderShop();
-      };
-      card.append(cv, info, btn); list.appendChild(card);
+      if (owned) {
+        btn.className = 'btn btn-owned'; btn.textContent = k === 'bow' ? 'Открыто ✓' : 'Куплено ✓'; btn.disabled = true;
+      } else {
+        btn.className = saveData.coins >= def.shopCoins ? 'btn btn-buy' : 'btn btn-disabled';
+        btn.textContent = `Купить · ${def.shopCoins}`; btn.disabled = saveData.coins < def.shopCoins;
+        btn.onclick = () => {
+          if (saveData.coins >= def.shopCoins && !saveData.unlocked.includes(k)) {
+            ensureAudio(); saveData.coins -= def.shopCoins; saveData.unlocked.push(k); persistSave(); renderShop();
+          }
+        };
+      }
+      card.append(info, makePreviewCanvas(k), btn); list.appendChild(card);
     }
   }
 
   function renderEventShop() {
     document.getElementById('event-snow').textContent = saveData.snowflakes;
     const list = document.getElementById('event-list'); list.innerHTML = '';
-    for (const key of ['gifts', 'snowman', 'santa']) {
-      const def = TOWERS[key], owned = saveData.unlocked.includes(key), canAfford = saveData.snowflakes >= def.eventSnow;
+    for (const k of ['gifts', 'snowman', 'santa']) {
+      const def = TOWERS[k], l1 = def.levels[0], owned = saveData.unlocked.includes(k);
       const card = document.createElement('div'); card.className = 'shop-card';
-      const cv = document.createElement('canvas'); cv.width = 96; cv.height = 96; cv.className = 'tower-preview';
-      drawTowerModel(cv.getContext('2d'), key, 1, 48, 48, 1.15);
       const info = document.createElement('div'); info.className = 'shop-info';
-      const l1 = def.levels[0];
-      const meta = key === 'gifts' ? `HP: ${l1.hp} • Выдаёт золото при поломке` : `Урон: ${l1.damage} • Радиус: ${l1.range}`;
-      info.innerHTML = `<div class="shop-name">${def.name}</div><div class="shop-meta">Слот: ${def.slotKind === 'orange' ? '⚔ Оранжевый' : '🏹 Белый'} • ${meta}</div>`;
+      const sub = k === 'gifts' ? `Ближняя · ${l1.hp} HP · +5..250 зол. при поломке`
+        : k === 'snowman' ? `Дальняя · Урон ${l1.damage} · Рад. ${l1.range} · Замедление 10%`
+        : `Дальняя · Базука сплеш · Урон ${l1.damage} · Рад. ${l1.range}`;
+      info.innerHTML = `<div class="shop-name">${def.name}</div><div class="shop-meta">${sub}</div>`;
       const btn = document.createElement('button');
-      btn.className = 'btn ' + (owned ? 'btn-owned' : (canAfford ? 'btn-event' : 'btn-disabled'));
-      btn.textContent = owned ? 'Куплено' : `Купить (${def.eventSnow} ❄)`; btn.disabled = owned || !canAfford;
-      btn.onclick = () => {
-        if (saveData.unlocked.includes(key) || saveData.snowflakes < def.eventSnow) return;
-        saveData.snowflakes -= def.eventSnow; saveData.unlocked.push(key); persistSave(); renderEventShop();
-      };
-      card.append(cv, info, btn); list.appendChild(card);
+      if (owned) {
+        btn.className = 'btn btn-owned'; btn.textContent = 'Куплено ✓'; btn.disabled = true;
+      } else {
+        btn.className = saveData.snowflakes >= def.eventSnow ? 'btn btn-event' : 'btn btn-disabled';
+        btn.style.fontSize = '11.5px'; btn.style.padding = '7px 10px';
+        btn.textContent = `${def.eventSnow} ❄`; btn.disabled = saveData.snowflakes < def.eventSnow;
+        btn.onclick = () => {
+          if (saveData.snowflakes >= def.eventSnow && !saveData.unlocked.includes(k)) {
+            ensureAudio(); saveData.snowflakes -= def.eventSnow; saveData.unlocked.push(k); persistSave(); renderEventShop();
+          }
+        };
+      }
+      card.append(info, makePreviewCanvas(k), btn); list.appendChild(card);
     }
   }
 
   function renderInventory() {
-    const rGrid = document.getElementById('inv-avail-ranged'), mGrid = document.getElementById('inv-avail-melee');
-    const rSlots = document.getElementById('inv-slots-ranged'), mSlots = document.getElementById('inv-slots-melee');
-    rGrid.innerHTML = ''; mGrid.innerHTML = ''; rSlots.innerHTML = ''; mSlots.innerHTML = '';
-    const allKeys = ['bow', 'mortar', 'gatling', 'sword', 'gifts', 'snowman', 'santa'];
-    for (const key of allKeys) {
-      if (!saveData.unlocked.includes(key)) continue;
-      const def = TOWERS[key], isEq = (def.cat === 'ranged' ? saveData.eqRanged : saveData.eqMelee).includes(key);
+    const avR = document.getElementById('inv-avail-ranged'), avM = document.getElementById('inv-avail-melee');
+    const slR = document.getElementById('inv-slots-ranged'), slM = document.getElementById('inv-slots-melee');
+    avR.innerHTML = ''; avM.innerHTML = ''; slR.innerHTML = ''; slM.innerHTML = '';
+
+    for (const k of saveData.unlocked) {
+      const def = TOWERS[k]; if (!def) continue;
+      const arr = def.cat === 'ranged' ? saveData.eqRanged : saveData.eqMelee;
+      const isEq = arr.includes(k);
       const tile = document.createElement('div'); tile.className = 'inv-tile' + (isEq ? ' equipped' : '');
-      const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
-      drawTowerModel(cv.getContext('2d'), key, 1, 32, 32, 0.85);
+      tile.append(makePreviewCanvas(k));
       const lbl = document.createElement('div'); lbl.className = 'inv-tile-name'; lbl.textContent = def.name;
-      tile.append(cv, lbl);
+      tile.append(lbl);
       tile.onclick = () => {
-        const arr = def.cat === 'ranged' ? saveData.eqRanged : saveData.eqMelee;
-        if (arr.includes(key)) return;
-        const emptyIdx = arr.indexOf(null);
-        if (emptyIdx !== -1) arr[emptyIdx] = key; else arr[arr.length - 1] = key;
+        ensureAudio();
+        const idx = arr.indexOf(k);
+        if (idx !== -1) arr[idx] = null;
+        else { const empty = arr.indexOf(null); if (empty !== -1) arr[empty] = k; }
         persistSave(); renderInventory();
       };
-      (def.cat === 'ranged' ? rGrid : mGrid).appendChild(tile);
+      (def.cat === 'ranged' ? avR : avM).appendChild(tile);
     }
-    for (let i = 0; i < 3; i++) {
-      const key = saveData.eqRanged[i], slot = document.createElement('div'); slot.className = 'equip-slot';
-      if (key) {
-        const cv = document.createElement('canvas'); cv.width = 58; cv.height = 58;
-        drawTowerModel(cv.getContext('2d'), key, 1, 29, 29, 0.78);
-        const lbl = document.createElement('div'); lbl.className = 'inv-tile-name'; lbl.textContent = TOWERS[key].name;
-        slot.append(cv, lbl);
-        slot.onclick = () => { saveData.eqRanged[i] = null; persistSave(); renderInventory(); };
-      } else slot.innerHTML = '<span style="color:#64748b;font-size:11px;">Пусто</span>';
-      rSlots.appendChild(slot);
-    }
-    for (let i = 0; i < 2; i++) {
-      const key = saveData.eqMelee[i], slot = document.createElement('div'); slot.className = 'equip-slot';
-      if (key) {
-        const cv = document.createElement('canvas'); cv.width = 58; cv.height = 58;
-        drawTowerModel(cv.getContext('2d'), key, 1, 29, 29, 0.78);
-        const lbl = document.createElement('div'); lbl.className = 'inv-tile-name'; lbl.textContent = TOWERS[key].name;
-        slot.append(cv, lbl);
-        slot.onclick = () => { saveData.eqMelee[i] = null; persistSave(); renderInventory(); };
-      } else slot.innerHTML = '<span style="color:#64748b;font-size:11px;">Пусто</span>';
-      mSlots.appendChild(slot);
-    }
+
+    const renderSlotRow = (container, arr) => {
+      arr.forEach((k, idx) => {
+        const s = document.createElement('div'); s.className = 'equip-slot' + (k ? ' filled' : '');
+        if (k && TOWERS[k]) {
+          s.append(makePreviewCanvas(k));
+          const lbl = document.createElement('div'); lbl.className = 'inv-tile-name'; lbl.textContent = TOWERS[k].name;
+          s.append(lbl);
+          s.onclick = () => { ensureAudio(); arr[idx] = null; persistSave(); renderInventory(); };
+        } else {
+          s.innerHTML = '<span style="font-size:18px;font-weight:900;color:#64748b;">+</span>';
+        }
+        container.appendChild(s);
+      });
+    };
+    renderSlotRow(slR, saveData.eqRanged);
+    renderSlotRow(slM, saveData.eqMelee);
   }
 
   const popup = document.getElementById('tower-popup');
@@ -1281,69 +1319,78 @@
     const slot = state.mapData.slots.find(s => s.id === state.selectedSlotId);
     if (!slot) return closePopup();
     const ex = state.towers.find(t => t.slotId === slot.id);
-    const rect = canvas.getBoundingClientRect();
-    const px = rect.left + (slot.x / 1000) * rect.width, py = rect.top + (slot.y / 1000) * rect.height;
     popup.classList.remove('hidden'); popup.innerHTML = '';
+
+    const hdr = document.createElement('div');
+    hdr.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11.5px;border-bottom:1px solid #334155;padding-bottom:3px;';
+    hdr.innerHTML = `<span>${ex ? `${TOWERS[ex.type].levels[ex.level - 1].name} · Ур.${ex.level}` : (slot.kind === 'orange' ? '⚔ Ближний слот' : '🏹 Дальний слот')}</span><button style="background:none;border:none;color:#94a3b8;font-weight:900;cursor:pointer;" id="pop-close">✕</button>`;
+    popup.appendChild(hdr);
+    document.getElementById('pop-close').onclick = closePopup;
 
     if (!ex) {
       const pool = slot.kind === 'orange' ? saveData.eqMelee : saveData.eqRanged;
-      const avail = pool.filter(k => k && TOWERS[k].slotKind === slot.kind);
+      const avail = pool.filter(k => k && TOWERS[k] && TOWERS[k].slotKind === slot.kind);
       if (!avail.length) {
-        popup.innerHTML = `<div style="font-size:12px;color:#fca5a5;">Нет экипированных башен для этого слота!</div>`;
+        const hint = document.createElement('div'); hint.style.cssText = 'font-size:10.5px;color:#fbbf24;text-align:center;padding:3px 0;';
+        hint.textContent = 'Экипируйте башню в Инвентаре'; popup.appendChild(hint);
       } else {
-        for (const key of avail) {
-          const def = TOWERS[key], l1 = def.levels[0], ok = state.gold >= l1.cost;
+        for (const k of avail) {
+          const def = TOWERS[k], l1 = def.levels[0], ok = state.gold >= l1.cost;
           const btn = document.createElement('button'); btn.className = 'popup-btn'; btn.disabled = !ok;
-          btn.innerHTML = `<span>${def.name}</span><span style="color:${ok ? '#fde047' : '#f87171'}">${l1.cost}💰</span>`;
+          btn.style.background = ok ? '#15803d' : '#1e293b';
+          btn.innerHTML = `<span>${def.name}</span><span style="color:${ok ? '#fde047' : '#f87171'}">${l1.cost} зол.</span>`;
           btn.onclick = () => {
             if (state.gold < l1.cost) return;
-            state.gold -= l1.cost;
+            ensureAudio(); state.gold -= l1.cost;
             state.towers.push({
-              slotId: slot.id, type: key, level: 1, x: slot.x, y: slot.y, angle: 0, timer: 0.25,
+              slotId: slot.id, type: k, level: 1, spent: l1.cost, x: slot.x, y: slot.y, angle: 0, timer: 0.25,
               hp: l1.hp || 0, maxHp: l1.hp || 0, recoil: 0, drawPull: 0, stringVib: 0, swingAnim: 0, windup: 0, loadAnim: 0, barrelFlip: false
             });
             addParticles(slot.x, slot.y, l1.light, 12, 120, 4);
-            updateHud(); closePopup();
+            updateHud(); renderPopup();
           };
           popup.appendChild(btn);
         }
       }
     } else {
       const def = TOWERS[ex.type], cur = def.levels[ex.level - 1], next = def.levels[ex.level];
-      const title = document.createElement('div'); title.style.cssText = 'font-weight:800;font-size:13px;color:#f8fafc;';
-      title.textContent = `${cur.name} (Ур. ${ex.level}/${def.levels.length})`; popup.appendChild(title);
-      if ((ex.type === 'sword' || ex.type === 'gifts') && ex.maxHp > 0) {
-        const hpInfo = document.createElement('div'); hpInfo.style.cssText = 'font-size:11px;color:#7dd3fc;';
-        hpInfo.textContent = `Прочность: ${Math.ceil(ex.hp)} / ${ex.maxHp}`; popup.appendChild(hpInfo);
-      }
+      const st = document.createElement('div'); st.style.cssText = 'font-size:10.5px;color:#cbd5e1;line-height:1.3;';
+      if (ex.type === 'gifts') st.innerHTML = `❤ HP: <b style="color:#4ade80">${Math.ceil(ex.hp)}/${cur.hp}${next ? ' → ' + next.hp : ''}</b>`;
+      else if (ex.type === 'sword') st.innerHTML = `❤ ${Math.ceil(ex.hp)}/${cur.hp}${next ? '→' + next.hp : ''} | ⚔ ${cur.damage}${next ? '→' + next.damage : ''} | ⏱ ${cur.cooldown}с`;
+      else st.innerHTML = `⚔ ${cur.damage}${next ? '→' + next.damage : ''} | ⏱ ${cur.cooldown}с | 🎯 ${cur.range}${next ? '→' + next.range : ''}`;
+      popup.appendChild(st);
+
       if (next) {
         const ok = state.gold >= next.cost, btn = document.createElement('button');
-        btn.className = 'popup-btn'; btn.disabled = !ok;
-        btn.innerHTML = `<span>⬆ Улучшить</span><span style="color:${ok ? '#4ade80' : '#f87171'}">${next.cost}💰</span>`;
+        btn.className = 'popup-btn'; btn.disabled = !ok; btn.style.background = ok ? '#1d4ed8' : '#1e293b';
+        btn.innerHTML = `<span>⬆ Улучшить</span><span style="color:${ok ? '#fde047' : '#f87171'}">${next.cost} зол.</span>`;
         btn.onclick = () => {
           if (state.gold < next.cost) return;
-          state.gold -= next.cost; ex.level++;
+          ensureAudio(); state.gold -= next.cost; ex.level++; ex.spent += next.cost;
           const nCfg = def.levels[ex.level - 1];
           if (nCfg.hp) { ex.maxHp = nCfg.hp; ex.hp = nCfg.hp; }
           addParticles(ex.x, ex.y, nCfg.light, 16, 150, 4.5);
           updateHud(); renderPopup();
         };
         popup.appendChild(btn);
-      } else {
-        const maxLbl = document.createElement('div'); maxLbl.style.cssText = 'font-size:11px;color:#c084fc;font-weight:700;';
-        maxLbl.textContent = '★ Максимальный уровень'; popup.appendChild(maxLbl);
       }
-      const sellVal = Math.floor(cur.cost * 0.6), sellBtn = document.createElement('button');
-      sellBtn.className = 'popup-btn'; sellBtn.style.borderColor = 'rgba(239,68,68,0.5)';
-      sellBtn.innerHTML = `<span>Продать</span><span style="color:#fca5a5">+${sellVal}💰</span>`;
+      const sellVal = Math.floor(ex.spent * 0.5), sellBtn = document.createElement('button');
+      sellBtn.className = 'popup-btn'; sellBtn.style.background = '#b91c1c';
+      sellBtn.innerHTML = `<span>💰 Продать (50%)</span><span>+${sellVal} зол.</span>`;
       sellBtn.onclick = () => {
-        state.gold += sellVal; state.towers = state.towers.filter(t => t !== ex);
+        ensureAudio(); state.gold += sellVal; state.towers = state.towers.filter(t => t !== ex);
         updateHud(); closePopup();
       };
       popup.appendChild(sellBtn);
     }
-    popup.style.left = Math.max(12, Math.min(window.innerWidth - 220, px + 18)) + 'px';
-    popup.style.top = Math.max(64, Math.min(window.innerHeight - 190, py - 24)) + 'px';
+
+    const wrap = document.getElementById('game-wrapper').getBoundingClientRect();
+    const sx = (slot.x / 1000) * wrap.width, sy = (slot.y / 1000) * wrap.height;
+    let left = sx - popup.offsetWidth / 2;
+    let top = sy - popup.offsetHeight - 24;
+    if (top < 42) top = sy + 24;
+    popup.style.left = Math.max(6, Math.min(wrap.width - popup.offsetWidth - 6, left)) + 'px';
+    popup.style.top = Math.max(42, Math.min(wrap.height - popup.offsetHeight - 6, top)) + 'px';
   }
   canvas.addEventListener('pointerdown', (e) => {
     if (state.screen !== 'game' || state.ended) return;
@@ -1352,12 +1399,8 @@
     const mx = ((e.clientX - rect.left) / rect.width) * 1000;
     const my = ((e.clientY - rect.top) / rect.height) * 1000;
     const hit = state.mapData.slots.find(s => dist(mx, my, s.x, s.y) <= 32);
-    if (hit) {
-      state.selectedSlotId = hit.id;
-      renderPopup();
-    } else {
-      closePopup();
-    }
+    if (hit) { state.selectedSlotId = hit.id; renderPopup(); }
+    else closePopup();
   });
 
   function showScreen(screenName, elementId) {
@@ -1377,15 +1420,10 @@
   function showEndOverlay(isWin, text) {
     document.getElementById('overlay-title').textContent = isWin ? '🏆 Победа!' : '💀 Поражение';
     document.getElementById('overlay-desc').textContent = text;
-    const box = document.getElementById('overlay-btns');
-    box.innerHTML = '';
-    const rBtn = document.createElement('button');
-    rBtn.className = 'btn btn-play';
-    rBtn.textContent = 'Играть снова';
+    const box = document.getElementById('overlay-btns'); box.innerHTML = '';
+    const rBtn = document.createElement('button'); rBtn.className = 'btn btn-play'; rBtn.textContent = 'Играть снова';
     rBtn.onclick = () => startMode(state.mode);
-    const mBtn = document.createElement('button');
-    mBtn.className = 'btn btn-shop';
-    mBtn.textContent = 'В главное меню';
+    const mBtn = document.createElement('button'); mBtn.className = 'btn btn-shop'; mBtn.textContent = 'В главное меню';
     mBtn.onclick = () => showScreen('menu', 'menu-screen');
     box.append(rBtn, mBtn);
     document.getElementById('overlay-screen').classList.remove('hidden');
@@ -1395,15 +1433,15 @@
   document.getElementById('btn-modes-back').onclick = () => showScreen('menu', 'menu-screen');
   document.getElementById('btn-open-shop').onclick = () => { ensureAudio(); renderShop(); showScreen('shop', 'shop-screen'); };
   document.getElementById('btn-shop-back').onclick = () => showScreen('menu', 'menu-screen');
-  document.getElementById('shop-prev').onclick = () => { shopTabIdx = (shopTabIdx + SHOP_TABS.length - 1) % SHOP_TABS.length; renderShop(); };
-  document.getElementById('shop-next').onclick = () => { shopTabIdx = (shopTabIdx + 1) % SHOP_TABS.length; renderShop(); };
+  document.getElementById('shop-prev').onclick = () => { shopTab = shopTab === 'ranged' ? 'melee' : 'ranged'; renderShop(); };
+  document.getElementById('shop-next').onclick = () => { shopTab = shopTab === 'ranged' ? 'melee' : 'ranged'; renderShop(); };
   document.getElementById('btn-open-inv').onclick = () => { ensureAudio(); renderInventory(); showScreen('inv', 'inv-screen'); };
   document.getElementById('btn-inv-back').onclick = () => showScreen('menu', 'menu-screen');
   document.getElementById('btn-open-event').onclick = () => { ensureAudio(); renderEventShop(); showScreen('event', 'event-screen'); };
   document.getElementById('btn-event-back').onclick = () => showScreen('menu', 'menu-screen');
   document.getElementById('btn-start-event').onclick = () => startMode('event_ny');
 
-  document.querySelectorAll('.mode-btn').forEach(btn => {
+  document.querySelectorAll('[data-mode]').forEach(btn => {
     btn.onclick = () => startMode(btn.dataset.mode);
   });
 
@@ -1411,20 +1449,14 @@
   document.getElementById('btn-sound').onclick = () => { soundEnabled = !soundEnabled; if (soundEnabled) ensureAudio(); updateHud(); };
   document.getElementById('btn-pause').onclick = () => {
     if (state.ended) return;
-    state.paused = !state.paused;
-    updateHud();
+    state.paused = !state.paused; updateHud();
     if (state.paused) {
       document.getElementById('overlay-title').textContent = 'Пауза';
       document.getElementById('overlay-desc').textContent = 'Игра приостановлена';
-      const box = document.getElementById('overlay-btns');
-      box.innerHTML = '';
-      const cBtn = document.createElement('button');
-      cBtn.className = 'btn btn-play';
-      cBtn.textContent = 'Продолжить';
+      const box = document.getElementById('overlay-btns'); box.innerHTML = '';
+      const cBtn = document.createElement('button'); cBtn.className = 'btn btn-play'; cBtn.textContent = 'Продолжить';
       cBtn.onclick = () => { state.paused = false; updateHud(); document.getElementById('overlay-screen').classList.add('hidden'); };
-      const mBtn = document.createElement('button');
-      mBtn.className = 'btn btn-shop';
-      mBtn.textContent = 'В главное меню';
+      const mBtn = document.createElement('button'); mBtn.className = 'btn btn-shop'; mBtn.textContent = 'В главное меню';
       mBtn.onclick = () => { state.paused = false; showScreen('menu', 'menu-screen'); };
       box.append(cBtn, mBtn);
       document.getElementById('overlay-screen').classList.remove('hidden');
@@ -1432,6 +1464,58 @@
       document.getElementById('overlay-screen').classList.add('hidden');
     }
   };
+
+  const snowflakes = Array.from({ length: 75 }, () => ({
+    x: Math.random() * 1000, y: Math.random() * 1000, r: 2 + Math.random() * 4, sp: 35 + Math.random() * 65
+  }));
+
+  function drawMenuScene(dt, tNow) {
+    mctx.clearRect(0, 0, 1000, 1000);
+    if (state.screen !== 'menu') return;
+    mctx.fillStyle = 'rgba(255,255,255,0.85)';
+    for (const f of snowflakes) {
+      f.y += f.sp * dt; f.x += Math.sin(tNow * 0.001 + f.y * 0.01) * 18 * dt;
+      if (f.y > 1005) { f.y = -5; f.x = Math.random() * 1000; }
+      mctx.beginPath(); mctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); mctx.fill();
+    }
+    mctx.fillStyle = '#e2e8f0';
+    mctx.beginPath(); mctx.moveTo(0, 910); mctx.quadraticCurveTo(260, 860, 540, 920);
+    mctx.quadraticCurveTo(800, 960, 1000, 895); mctx.lineTo(1000, 1000); mctx.lineTo(0, 1000); mctx.fill();
+    mctx.fillStyle = '#f8fafc';
+    mctx.beginPath(); mctx.moveTo(0, 940); mctx.quadraticCurveTo(420, 900, 750, 945);
+    mctx.quadraticCurveTo(900, 965, 1000, 930); mctx.lineTo(1000, 1000); mctx.lineTo(0, 1000); mctx.fill();
+
+    const tx = 845, ty = 905;
+    mctx.fillStyle = '#78350f'; mctx.fillRect(tx - 16, ty - 45, 32, 48);
+    [[0, -70, 95, 95], [0, -135, 78, 85], [0, -195, 60, 75], [0, -245, 42, 60]].forEach(([ox, oy, w, h]) => {
+      mctx.fillStyle = '#15803d'; mctx.beginPath();
+      mctx.moveTo(tx + ox, ty + oy - h); mctx.lineTo(tx + ox - w, ty + oy); mctx.lineTo(tx + ox + w, ty + oy); mctx.closePath(); mctx.fill();
+    });
+    mctx.fillStyle = '#fde047';
+    mctx.beginPath(); mctx.arc(tx, ty - 312, 16 + Math.sin(tNow * 0.006) * 2, 0, Math.PI * 2); mctx.fill();
+    [[-45,-90,'#ef4444'],[40,-85,'#38bdf8'],[-32,-150,'#facc15'],[30,-145,'#e879f9'],[-20,-205,'#fb923c'],[18,-200,'#4ade80']].forEach(([bx, by, col], idx) => {
+      mctx.save(); mctx.globalAlpha = 0.65 + 0.35 * Math.sin(tNow * 0.005 + idx * 1.4); mctx.fillStyle = col;
+      mctx.beginPath(); mctx.arc(tx + bx, ty + by, 8, 0, Math.PI * 2); mctx.fill(); mctx.restore();
+    });
+  }
+
+  let lastTime = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    if (state.screen === 'game') {
+      updateGame(dt);
+      drawMapAndDecor();
+      drawSlots();
+      drawTowers();
+      drawEnemies();
+      drawEffects();
+    } else {
+      drawMenuScene(dt, now);
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
